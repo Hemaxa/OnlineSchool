@@ -1,18 +1,16 @@
 """Приём одной сдачи и импорт, продолжающийся после ошибок строк."""
 
-from collections.abc import Iterable
-
+from online_school.contracts import AssignmentLookup, SubmissionRepository, SubmissionSource
 from online_school.errors import ConflictError, SchemaError, SchoolError
 from online_school.models import Acceptance, ImportReport
 from online_school.parsing import parse_submission
-from online_school.repositories import InMemoryAssignmentRepository, InMemorySubmissionRepository
 
 
 class IntakeService:
     def __init__(
         self,
-        submissions: InMemorySubmissionRepository,
-        assignments: InMemoryAssignmentRepository,
+        submissions: SubmissionRepository,
+        assignments: AssignmentLookup,
     ) -> None:
         self._submissions = submissions
         self._assignments = assignments
@@ -30,7 +28,7 @@ class IntakeService:
         return Acceptance(submission, duplicate=False)
 
 
-def import_submissions(source: Iterable[str], service: IntakeService) -> ImportReport:
+def import_submissions(source: SubmissionSource, service: IntakeService) -> ImportReport:
     report = ImportReport()
     for line_number, raw_json in enumerate(source, start=1):
         try:

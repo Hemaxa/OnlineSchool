@@ -22,6 +22,8 @@ def parse_json(raw_json: str) -> object:
 def _object(value: object, fields: set[str], field_name: str) -> dict[str, object]:
     if not isinstance(value, dict):
         raise SchemaError("Ожидается JSON-объект.", field_name)
+    if not all(isinstance(key, str) for key in value):
+        raise SchemaError("Имена полей должны быть строками.", field_name)
     unknown = set(value) - fields
     if unknown:
         name = sorted(unknown)[0]

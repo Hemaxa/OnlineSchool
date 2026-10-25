@@ -1,0 +1,13 @@
+{
+  "python": "3.13.7",
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "unique_submissions": 1000,
+  "input_lines": 1002,
+  "repeats": 5,
+  "accepted": 1000,
+  "duplicate": 1,
+  "errors": 1,
+  "analysis_reports_per_repeat": 2000,
+  "import_median_ms": 4.695,
+  "analysis_median_ms": 3.869
+}

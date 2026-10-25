@@ -54,3 +54,31 @@ class ImportReport:
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class RubricFeedback:
+    criterion: str
+    message: str
+    score: float | None = None
+
+
+@dataclass(frozen=True)
+class Evidence:
+    source: str  # "text" или "code".
+    start_line: int
+    end_line: int
+    quote: str
+
+
+@dataclass(frozen=True)
+class AnalysisReport:
+    submission_id: str
+    analyzer_id: str
+    analyzer_version: str
+    rubric_feedback: tuple[RubricFeedback, ...]
+    similarity: float | None = None
+    evidence: tuple[Evidence, ...] = ()
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
