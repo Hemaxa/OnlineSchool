@@ -1,0 +1,45 @@
+{"assignment_id": "sum", "family_id": "family-0", "origin": "synthetic:build_corpus.py:BODIES[0]", "parent_id": null, "split": "tune", "submission_id": "f0-v0", "transformation": "original"}
+{"assignment_id": "sum", "family_id": "family-0", "origin": "synthetic:build_corpus.py:BODIES[0]", "parent_id": "f0-v0", "split": "tune", "submission_id": "f0-v1", "transformation": "exact_copy"}
+{"assignment_id": "sum", "family_id": "family-0", "origin": "synthetic:build_corpus.py:BODIES[0]", "parent_id": "f0-v0", "split": "tune", "submission_id": "f0-v2", "transformation": "formatting"}
+{"assignment_id": "sum", "family_id": "family-0", "origin": "synthetic:build_corpus.py:BODIES[0]", "parent_id": "f0-v0", "split": "tune", "submission_id": "f0-v3", "transformation": "renaming"}
+{"assignment_id": "sum", "family_id": "family-0", "origin": "synthetic:build_corpus.py:BODIES[0]", "parent_id": "f0-v0", "split": "tune", "submission_id": "f0-v4", "transformation": "new_version"}
+{"assignment_id": "sum", "family_id": "family-1", "origin": "synthetic:build_corpus.py:BODIES[1]", "parent_id": null, "split": "tune", "submission_id": "f1-v0", "transformation": "original"}
+{"assignment_id": "sum", "family_id": "family-1", "origin": "synthetic:build_corpus.py:BODIES[1]", "parent_id": "f1-v0", "split": "tune", "submission_id": "f1-v1", "transformation": "exact_copy"}
+{"assignment_id": "sum", "family_id": "family-1", "origin": "synthetic:build_corpus.py:BODIES[1]", "parent_id": "f1-v0", "split": "tune", "submission_id": "f1-v2", "transformation": "formatting"}
+{"assignment_id": "sum", "family_id": "family-1", "origin": "synthetic:build_corpus.py:BODIES[1]", "parent_id": "f1-v0", "split": "tune", "submission_id": "f1-v3", "transformation": "renaming"}
+{"assignment_id": "sum", "family_id": "family-1", "origin": "synthetic:build_corpus.py:BODIES[1]", "parent_id": "f1-v0", "split": "tune", "submission_id": "f1-v4", "transformation": "new_version"}
+{"assignment_id": "sum", "family_id": "family-2", "origin": "synthetic:build_corpus.py:BODIES[2]", "parent_id": null, "split": "tune", "submission_id": "f2-v0", "transformation": "original"}
+{"assignment_id": "sum", "family_id": "family-2", "origin": "synthetic:build_corpus.py:BODIES[2]", "parent_id": "f2-v0", "split": "tune", "submission_id": "f2-v1", "transformation": "exact_copy"}
+{"assignment_id": "sum", "family_id": "family-2", "origin": "synthetic:build_corpus.py:BODIES[2]", "parent_id": "f2-v0", "split": "tune", "submission_id": "f2-v2", "transformation": "formatting"}
+{"assignment_id": "sum", "family_id": "family-2", "origin": "synthetic:build_corpus.py:BODIES[2]", "parent_id": "f2-v0", "split": "tune", "submission_id": "f2-v3", "transformation": "renaming"}
+{"assignment_id": "sum", "family_id": "family-2", "origin": "synthetic:build_corpus.py:BODIES[2]", "parent_id": "f2-v0", "split": "tune", "submission_id": "f2-v4", "transformation": "new_version"}
+{"assignment_id": "sum", "family_id": "family-3", "origin": "synthetic:build_corpus.py:BODIES[3]", "parent_id": null, "split": "tune", "submission_id": "f3-v0", "transformation": "original"}
+{"assignment_id": "sum", "family_id": "family-3", "origin": "synthetic:build_corpus.py:BODIES[3]", "parent_id": "f3-v0", "split": "tune", "submission_id": "f3-v1", "transformation": "exact_copy"}
+{"assignment_id": "sum", "family_id": "family-3", "origin": "synthetic:build_corpus.py:BODIES[3]", "parent_id": "f3-v0", "split": "tune", "submission_id": "f3-v2", "transformation": "formatting"}
+{"assignment_id": "sum", "family_id": "family-3", "origin": "synthetic:build_corpus.py:BODIES[3]", "parent_id": "f3-v0", "split": "tune", "submission_id": "f3-v3", "transformation": "renaming"}
+{"assignment_id": "sum", "family_id": "family-3", "origin": "synthetic:build_corpus.py:BODIES[3]", "parent_id": "f3-v0", "split": "tune", "submission_id": "f3-v4", "transformation": "new_version"}
+{"assignment_id": "sum", "family_id": "family-4", "origin": "synthetic:build_corpus.py:BODIES[4]", "parent_id": null, "split": "evaluation", "submission_id": "f4-v0", "transformation": "original"}
+{"assignment_id": "sum", "family_id": "family-4", "origin": "synthetic:build_corpus.py:BODIES[4]", "parent_id": "f4-v0", "split": "evaluation", "submission_id": "f4-v1", "transformation": "exact_copy"}
+{"assignment_id": "sum", "family_id": "family-4", "origin": "synthetic:build_corpus.py:BODIES[4]", "parent_id": "f4-v0", "split": "evaluation", "submission_id": "f4-v2", "transformation": "formatting"}
+{"assignment_id": "sum", "family_id": "family-4", "origin": "synthetic:build_corpus.py:BODIES[4]", "parent_id": "f4-v0", "split": "evaluation", "submission_id": "f4-v3", "transformation": "renaming"}
+{"assignment_id": "sum", "family_id": "family-4", "origin": "synthetic:build_corpus.py:BODIES[4]", "parent_id": "f4-v0", "split": "evaluation", "submission_id": "f4-v4", "transformation": "new_version"}
+{"assignment_id": "sum", "family_id": "family-5", "origin": "synthetic:build_corpus.py:BODIES[5]", "parent_id": null, "split": "evaluation", "submission_id": "f5-v0", "transformation": "original"}
+{"assignment_id": "sum", "family_id": "family-5", "origin": "synthetic:build_corpus.py:BODIES[5]", "parent_id": "f5-v0", "split": "evaluation", "submission_id": "f5-v1", "transformation": "exact_copy"}
+{"assignment_id": "sum", "family_id": "family-5", "origin": "synthetic:build_corpus.py:BODIES[5]", "parent_id": "f5-v0", "split": "evaluation", "submission_id": "f5-v2", "transformation": "formatting"}
+{"assignment_id": "sum", "family_id": "family-5", "origin": "synthetic:build_corpus.py:BODIES[5]", "parent_id": "f5-v0", "split": "evaluation", "submission_id": "f5-v3", "transformation": "renaming"}
+{"assignment_id": "sum", "family_id": "family-5", "origin": "synthetic:build_corpus.py:BODIES[5]", "parent_id": "f5-v0", "split": "evaluation", "submission_id": "f5-v4", "transformation": "new_version"}
+{"assignment_id": "sum", "family_id": "family-6", "origin": "synthetic:build_corpus.py:BODIES[6]", "parent_id": null, "split": "evaluation", "submission_id": "f6-v0", "transformation": "original"}
+{"assignment_id": "sum", "family_id": "family-6", "origin": "synthetic:build_corpus.py:BODIES[6]", "parent_id": "f6-v0", "split": "evaluation", "submission_id": "f6-v1", "transformation": "exact_copy"}
+{"assignment_id": "sum", "family_id": "family-6", "origin": "synthetic:build_corpus.py:BODIES[6]", "parent_id": "f6-v0", "split": "evaluation", "submission_id": "f6-v2", "transformation": "formatting"}
+{"assignment_id": "sum", "family_id": "family-6", "origin": "synthetic:build_corpus.py:BODIES[6]", "parent_id": "f6-v0", "split": "evaluation", "submission_id": "f6-v3", "transformation": "renaming"}
+{"assignment_id": "sum", "family_id": "family-6", "origin": "synthetic:build_corpus.py:BODIES[6]", "parent_id": "f6-v0", "split": "evaluation", "submission_id": "f6-v4", "transformation": "new_version"}
+{"assignment_id": "sum", "family_id": "family-7", "origin": "synthetic:build_corpus.py:BODIES[7]", "parent_id": null, "split": "evaluation", "submission_id": "f7-v0", "transformation": "original"}
+{"assignment_id": "sum", "family_id": "family-7", "origin": "synthetic:build_corpus.py:BODIES[7]", "parent_id": "f7-v0", "split": "evaluation", "submission_id": "f7-v1", "transformation": "exact_copy"}
+{"assignment_id": "sum", "family_id": "family-7", "origin": "synthetic:build_corpus.py:BODIES[7]", "parent_id": "f7-v0", "split": "evaluation", "submission_id": "f7-v2", "transformation": "formatting"}
+{"assignment_id": "sum", "family_id": "family-7", "origin": "synthetic:build_corpus.py:BODIES[7]", "parent_id": "f7-v0", "split": "evaluation", "submission_id": "f7-v3", "transformation": "renaming"}
+{"assignment_id": "sum", "family_id": "family-7", "origin": "synthetic:build_corpus.py:BODIES[7]", "parent_id": "f7-v0", "split": "evaluation", "submission_id": "f7-v4", "transformation": "new_version"}
+{"assignment_id": "sum", "family_id": "template-0", "origin": "synthetic:independent authorised template", "parent_id": null, "split": "tune", "submission_id": "template-0", "transformation": "template_only"}
+{"assignment_id": "sum", "family_id": "template-1", "origin": "synthetic:independent authorised template", "parent_id": null, "split": "tune", "submission_id": "template-1", "transformation": "template_only"}
+{"assignment_id": "sum", "family_id": "template-2", "origin": "synthetic:independent authorised template", "parent_id": null, "split": "evaluation", "submission_id": "template-2", "transformation": "template_only"}
+{"assignment_id": "sum", "family_id": "template-3", "origin": "synthetic:independent authorised template", "parent_id": null, "split": "evaluation", "submission_id": "template-3", "transformation": "template_only"}
+{"assignment_id": "count", "family_id": "foreign", "origin": "synthetic:independent count example", "parent_id": null, "split": "evaluation", "submission_id": "foreign-0", "transformation": "original"}

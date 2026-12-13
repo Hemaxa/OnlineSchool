@@ -1,0 +1,20 @@
+[
+  {
+    "assignment_id": "sum",
+    "title": "Сумма чисел",
+    "requirements": [
+      "Посчитать сумму."
+    ],
+    "template_text": "",
+    "template_code": "# разрешённый шаблон\nvalues = [1, 2, 3]\nprint(sum(values))\n"
+  },
+  {
+    "assignment_id": "count",
+    "title": "Количество элементов",
+    "requirements": [
+      "Посчитать элементы."
+    ],
+    "template_text": "",
+    "template_code": ""
+  }
+]
