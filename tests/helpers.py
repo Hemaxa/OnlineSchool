@@ -1,4 +1,4 @@
-"""Небольшие вымышленные данные: каждый вызов возвращает новый словарь."""
+# небольшие вымышленные данные: каждый вызов возвращает новый словарь.
 
 from online_school.intake import IntakeService
 from online_school.models import Assignment

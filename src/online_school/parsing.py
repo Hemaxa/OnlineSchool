@@ -1,4 +1,4 @@
-"""Общая валидация для CLI и прямого вызова из Python."""
+# описание общей валидации
 
 from datetime import datetime
 import json
@@ -6,19 +6,18 @@ import json
 from online_school.errors import FormatError, SchemaError
 from online_school.models import AIDeclaration, Assignment, Submission
 
-
+# функция-надстройка, потому что стандартный парсер Python пропускает NaN
 def _reject_constant(value: str) -> None:
-    # Python допускает NaN в json.loads, но в стандартном JSON его нет.
     raise FormatError(f"Недопустимая JSON-константа: {value}.")
 
-
+# выполняет разбор
 def parse_json(raw_json: str) -> object:
     try:
         return json.loads(raw_json, parse_constant=_reject_constant)
-    except json.JSONDecodeError as error:
+    except json.JSONDecodeError as error: # перехват ошибки и возврат с сообщением и позицией ошибки
         raise FormatError(f"Некорректный JSON: {error.msg} (позиция {error.pos}).") from error
 
-
+# проверка структуры словаря
 def _object(value: object, fields: set[str], field_name: str) -> dict[str, object]:
     if not isinstance(value, dict):
         raise SchemaError("Ожидается JSON-объект.", field_name)
@@ -34,18 +33,17 @@ def _object(value: object, fields: set[str], field_name: str) -> dict[str, objec
         raise SchemaError("Обязательное поле отсутствует.", f"{field_name}.{name}" if field_name else name)
     return value
 
-
+# проверка строкового значения
 def _string(value: object, field_name: str, *, nonempty: bool = False) -> str:
     if not isinstance(value, str):
         raise SchemaError("Ожидается строка.", field_name)
     if nonempty and not value.strip():
         raise SchemaError("Строка не должна быть пустой.", field_name)
-    # Проверяем пробелы, но возвращаем исходный текст без strip().
     return value
 
 
 def validate_submission(value: object) -> Submission:
-    """Проверить данные и собрать новый объект, не меняя входной словарь."""
+    # проверка данных и сборка нового объекта, не меняя входной словарь
     data = _object(value, {
         "submission_id", "student_id", "assignment_id", "timestamp",
         "text", "code", "ai_declaration",
@@ -75,11 +73,11 @@ def validate_submission(value: object) -> Submission:
         AIDeclaration(declaration["used"], description),
     )
 
-
+# единая точка входа
 def parse_submission(raw_json: str) -> Submission:
     return validate_submission(parse_json(raw_json))
 
-
+# разбор файла заданий
 def parse_assignments(raw_json: str) -> tuple[Assignment, ...]:
     values = parse_json(raw_json)
     if not isinstance(values, list):

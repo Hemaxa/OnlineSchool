@@ -1,4 +1,4 @@
-"""Пример для защиты: третий анализатор без правки AnalysisService."""
+# пример для защиты: третий анализатор без правки AnalysisService.
 
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ from online_school.sources import JsonlSource
 
 
 class AIDeclarationAnalyzer:
-    # Наследование от Analyzer не нужно: достаточно метода с нужной сигнатурой.
+    # наследование от Analyzer не нужно: достаточно метода с нужной сигнатурой.
     def analyze(self, submission: Submission, context: AnalysisContext) -> AnalysisReport:
         declaration = submission.ai_declaration
         if declaration.used and not declaration.description.strip():

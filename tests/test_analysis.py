@@ -46,7 +46,7 @@ class AnalyzerContractTests(unittest.TestCase):
                     self.assertEqual(evidence.quote, "\n".join(lines[evidence.start_line - 1:evidence.end_line]))
                 self.assertEqual(asdict(submission), snapshot)
                 self.assertEqual(report, analyzer.analyze(submission, context()))
-                json.dumps(report.to_dict())  # Отчёт пригоден для JSON-вывода.
+                json.dumps(report.to_dict())  # отчёт пригоден для JSON-вывода.
 
     def test_length_counts_only_nonempty_lines(self) -> None:
         submission = replace(validate_submission(submission_data()), text="\n  \nответ\r\n", code="a\n\nb\n")
@@ -125,8 +125,8 @@ class AnalysisServiceTests(unittest.TestCase):
             (True, "Помощь с пояснением", "заполнено"),
             (True, " ", "отсутствует"),
         ):
-            # Прямой dataclass-конструктор не валидирует типы и бизнес-правила.
-            # В обычном приёме последний случай отсекается раньше, парсером.
+            # прямой dataclass-конструктор не валидирует типы и бизнес-правила.
+            # в обычном приёме последний случай отсекается раньше, парсером.
             submission = replace(self.submission, ai_declaration=AIDeclaration(used, description))
             with self.subTest(used=used, description=description):
                 report = analyzer.analyze(submission, context())

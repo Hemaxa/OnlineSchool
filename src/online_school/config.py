@@ -1,4 +1,4 @@
-"""Здесь собираются зависимости. Реестр создаётся заново для приложения."""
+# здесь собираются зависимости. Реестр создаётся заново для приложения.
 
 from online_school.analyzers import LengthAnalyzer, TemplateAnalyzer
 from online_school.contracts import AnalyzerFactory

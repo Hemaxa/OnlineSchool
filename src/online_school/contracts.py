@@ -1,4 +1,4 @@
-"""Protocol описывает нужные методы, не требуя наследоваться от него."""
+# protocol описывает нужные методы, не требуя наследоваться от него.
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -35,5 +35,5 @@ class Analyzer(Protocol):
     def analyze(self, submission: Submission, context: AnalysisContext) -> AnalysisReport: ...
 
 
-# Фабрика здесь — обычный вызываемый объект без аргументов, например класс.
+# фабрика здесь — обычный вызываемый объект без аргументов, например класс.
 AnalyzerFactory = Callable[[], Analyzer]

@@ -1,4 +1,4 @@
-"""Сервис знает контракт анализатора, но не его конкретный класс."""
+# сервис знает контракт анализатора, но не его конкретный класс.
 
 from online_school.contracts import (
     AnalysisContext, AnalyzerFactory, AssignmentLookup, SubmissionRepository,
@@ -30,5 +30,5 @@ class AnalysisService:
             analyzer = factory()
             return analyzer.analyze(submission, context)
         except Exception as error:
-            # Ошибка конкретного плагина становится понятной доменной ошибкой.
+            # ошибка конкретного плагина становится понятной доменной ошибкой.
             raise AnalysisError(f"Анализатор {analyzer_id}: {error}", "analyzer_id") from error

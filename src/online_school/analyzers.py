@@ -1,4 +1,4 @@
-"""Простые анализаторы: принятый код рассматривается только как текст."""
+# простые анализаторы: принятый код рассматривается только как текст.
 
 from online_school.contracts import AnalysisContext
 from online_school.models import AnalysisReport, Evidence, RubricFeedback, Submission
@@ -29,8 +29,8 @@ class TemplateAnalyzer:
         )
         for source, content, template in fields:
             allowed_lines = {line for line in template.splitlines() if line.strip()}
-            # Сначала нумеруем исходные строки, а потом пропускаем пустые.
-            # Так evidence сохраняет настоящие номера, начиная с 1.
+            # сначала нумеруем исходные строки, а потом пропускаем пустые.
+            # так evidence сохраняет настоящие номера, начиная с 1.
             for number, line in enumerate(content.splitlines(), start=1):
                 if not line.strip():
                     continue
