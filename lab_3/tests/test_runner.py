@@ -1,7 +1,9 @@
 import asyncio
-from concurrent.futures import Executor
+from concurrent.futures import Executor, ThreadPoolExecutor
 from dataclasses import replace
+import threading
 import unittest
+from unittest.mock import patch
 
 from online_school.adapters import SlowAdapter, SyncAdapter
 from online_school.errors import ConflictError, QueueFullError, SchemaError
@@ -143,3 +145,38 @@ class RunnerTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(SchemaError):
                 self.runner(SlowAdapter()).submit("0", "bad", timeout)
         self.assertIsNone(self.store.by_key("bad"))
+
+    async def test_cancelled_thread_finishes_before_pool_closes(self) -> None:
+        loop = asyncio.get_running_loop()
+        started = asyncio.Event()
+        closing = asyncio.Event()
+        release = threading.Event()
+        finished = threading.Event()
+
+        def blocking_call(*args):
+            loop.call_soon_threadsafe(started.set)
+            release.wait(timeout=5)
+            finished.set()
+
+        class TestPool(ThreadPoolExecutor):
+            def shutdown(self, **options) -> None:
+                loop.call_soon_threadsafe(closing.set)
+                super().shutdown(**options)
+
+        adapter = SyncAdapter("length")
+        runner = self.runner(adapter)
+        job = runner.submit("0", "thread")
+        with patch.object(adapter, "executor", TestPool), patch("online_school.adapters.analyze_sync", blocking_call):
+            batch = asyncio.create_task(runner.run())
+            try:
+                await asyncio.wait_for(started.wait(), 2)
+                self.assertTrue(runner.cancel(job.job_id))
+                await asyncio.wait_for(closing.wait(), 2)
+                self.assertFalse(finished.is_set())
+                self.assertFalse(batch.done())
+            finally:
+                release.set()
+                await batch
+        self.assertTrue(finished.is_set())
+        self.assertEqual(self.store.get_job(job.job_id).status, Status.CANCELLED)
+        self.assertIsNone(self.store.get_report(job.job_id))

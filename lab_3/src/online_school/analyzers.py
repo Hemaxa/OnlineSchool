@@ -29,8 +29,7 @@ class TemplateAnalyzer:
         )
         for source, content, template in fields:
             allowed_lines = {line for line in template.splitlines() if line.strip()}
-            # сначала нумеруем исходные строки, а потом пропускаем пустые.
-            # так evidence сохраняет настоящие номера, начиная с 1.
+            # нумеруем строки до пропуска пустых, чтобы сохранить номера для evidence
             for number, line in enumerate(content.splitlines(), start=1):
                 if not line.strip():
                     continue

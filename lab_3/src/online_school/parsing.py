@@ -6,15 +6,15 @@ import json
 from online_school.errors import FormatError, SchemaError
 from online_school.models import AIDeclaration, Assignment, Submission
 
-# функция-надстройка, потому что стандартный парсер Python пропускает NaN
+# стандартный парсер Python по умолчанию пропускает NaN
 def _reject_constant(value: str) -> None:
     raise FormatError(f"Недопустимая JSON-константа: {value}.")
 
-# выполняет разбор
+
 def parse_json(raw_json: str) -> object:
     try:
         return json.loads(raw_json, parse_constant=_reject_constant)
-    except json.JSONDecodeError as error: # перехват ошибки и возврат с сообщением и позицией ошибки
+    except json.JSONDecodeError as error:
         raise FormatError(f"Некорректный JSON: {error.msg} (позиция {error.pos}).") from error
 
 # проверка структуры словаря

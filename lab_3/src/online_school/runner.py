@@ -82,10 +82,14 @@ class JobRunner:
             return
         slots = asyncio.Semaphore(self.concurrency_limit)
         try:
-            with self.adapter.executor(self.concurrency_limit) as pool:
+            pool = self.adapter.executor(self.concurrency_limit)
+            try:
                 async with asyncio.TaskGroup() as group:
                     for job_id in self._pending:
                         self._tasks[job_id] = group.create_task(self._execute(job_id, slots, pool))
+            finally:
+                # отмена ожидания не останавливает уже запущенный синхронный вызов
+                await asyncio.to_thread(pool.shutdown, wait=True, cancel_futures=True)
         finally:
             # при остановке часть заданий могла ещё ждать семафора
             self._tasks.clear()

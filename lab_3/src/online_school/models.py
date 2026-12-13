@@ -25,17 +25,17 @@ class Submission:
     @property
     def content_hash(self) -> str:
         # порядок JSON-полей и запись одного момента в разных зонах не важны
-        payload = asdict(self) # словарь из полей Submission
+        payload = asdict(self)
         payload["timestamp"] = self.timestamp.astimezone(timezone.utc).isoformat()
         canonical_json = json.dumps(payload, ensure_ascii=False, sort_keys=True)
-        return sha256(canonical_json.encode("utf-8")).hexdigest() # вычисление SHA-256 строки для всего Submission
+        return sha256(canonical_json.encode("utf-8")).hexdigest()
 
 # условия задания и разрешенные шаблоны его выполнения
 @dataclass(frozen=True)
 class Assignment:
     assignment_id: str
     title: str
-    requirements: tuple[str, ...] # кортеж не позволяет менять состав требований
+    requirements: tuple[str, ...]  # кортеж не позволяет менять состав требований
     template_text: str
     template_code: str
 

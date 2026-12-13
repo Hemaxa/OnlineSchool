@@ -43,4 +43,4 @@ def import_submissions(source: SubmissionSource, service: IntakeService) -> Impo
             report.duplicate += 1
         else:
             report.accepted += 1
-    return report # возвращает итоговые результаты проверки
+    return report
