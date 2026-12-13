@@ -17,20 +17,20 @@
       "cache_misses": 33,
       "runs": [
         {
-          "wall_seconds": 0.03636954096145928,
-          "peak_bytes": 548801
+          "wall_seconds": 0.035604334028903395,
+          "peak_bytes": 557022
         },
         {
-          "wall_seconds": 0.03579075000016019,
-          "peak_bytes": 528122
+          "wall_seconds": 0.035788292007055134,
+          "peak_bytes": 533525
         },
         {
-          "wall_seconds": 0.035640374990180135,
-          "peak_bytes": 527308
+          "wall_seconds": 0.03622341703157872,
+          "peak_bytes": 533027
         }
       ],
-      "wall_median_seconds": 0.03579075000016019,
-      "peak_median_bytes": 528122
+      "wall_median_seconds": 0.035788292007055134,
+      "peak_median_bytes": 533525
     },
     {
       "size": 1000,
@@ -41,20 +41,20 @@
       "cache_misses": 33,
       "runs": [
         {
-          "wall_seconds": 0.08973991603124887,
-          "peak_bytes": 1846247
+          "wall_seconds": 0.09411104203900322,
+          "peak_bytes": 1855634
         },
         {
-          "wall_seconds": 0.08941445901291445,
-          "peak_bytes": 1832174
+          "wall_seconds": 0.09700170898577198,
+          "peak_bytes": 1856826
         },
         {
-          "wall_seconds": 0.09056579205207527,
-          "peak_bytes": 1839081
+          "wall_seconds": 0.10032595798838884,
+          "peak_bytes": 1841977
         }
       ],
-      "wall_median_seconds": 0.08973991603124887,
-      "peak_median_bytes": 1839081
+      "wall_median_seconds": 0.09700170898577198,
+      "peak_median_bytes": 1855634
     },
     {
       "size": 5000,
@@ -65,20 +65,20 @@
       "cache_misses": 33,
       "runs": [
         {
-          "wall_seconds": 0.3396779999602586,
-          "peak_bytes": 7865228
+          "wall_seconds": 0.40318587503861636,
+          "peak_bytes": 7894913
         },
         {
-          "wall_seconds": 0.3439540409599431,
-          "peak_bytes": 7882032
+          "wall_seconds": 0.40365799999563023,
+          "peak_bytes": 7902555
         },
         {
-          "wall_seconds": 0.3409132080269046,
-          "peak_bytes": 7863369
+          "wall_seconds": 0.3841826249845326,
+          "peak_bytes": 7890051
         }
       ],
-      "wall_median_seconds": 0.3409132080269046,
-      "peak_median_bytes": 7865228
+      "wall_median_seconds": 0.40318587503861636,
+      "peak_median_bytes": 7894913
     }
   ]
 }
