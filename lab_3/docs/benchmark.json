@@ -1,0 +1,111 @@
+{
+  "python": "3.13.7",
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "size": 20,
+  "extra_lines": 240,
+  "workers": 3,
+  "repeats": 3,
+  "input_sha256": "caf6864bf88dcee8e293d2b3722104e1f23804db56f4763b1bd1d5c9d8f95148",
+  "measurements": [
+    {
+      "analyzer": "length",
+      "delay_seconds": 0.02,
+      "mode": "sequential",
+      "runs": [
+        {
+          "wall_seconds": 0.49131212499924004,
+          "throughput": 40.707320219363474,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.49386354198213667,
+          "throughput": 40.49701648299322,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.49097220797557384,
+          "throughput": 40.73550330367175,
+          "errors": 0
+        }
+      ],
+      "median_wall_seconds": 0.49131212499924004,
+      "median_throughput": 40.707320219363474,
+      "errors": 0
+    },
+    {
+      "analyzer": "length",
+      "delay_seconds": 0.02,
+      "mode": "threads",
+      "runs": [
+        {
+          "wall_seconds": 0.17561745800776407,
+          "throughput": 113.883894157697,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.17432787496363744,
+          "throughput": 114.72634542336814,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.16618645802373067,
+          "throughput": 120.34674929496417,
+          "errors": 0
+        }
+      ],
+      "median_wall_seconds": 0.17432787496363744,
+      "median_throughput": 114.72634542336814,
+      "errors": 0
+    },
+    {
+      "analyzer": "features",
+      "delay_seconds": 0,
+      "mode": "sequential",
+      "runs": [
+        {
+          "wall_seconds": 0.3388080829754472,
+          "throughput": 59.03046888479743,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.30942870903527364,
+          "throughput": 64.63524364741501,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.3100020419806242,
+          "throughput": 64.51570406510433,
+          "errors": 0
+        }
+      ],
+      "median_wall_seconds": 0.3100020419806242,
+      "median_throughput": 64.51570406510433,
+      "errors": 0
+    },
+    {
+      "analyzer": "features",
+      "delay_seconds": 0,
+      "mode": "processes",
+      "runs": [
+        {
+          "wall_seconds": 0.19183529197471216,
+          "throughput": 104.25610321293962,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.19144191598752514,
+          "throughput": 104.47032927367512,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.1910500829690136,
+          "throughput": 104.68459206711675,
+          "errors": 0
+        }
+      ],
+      "median_wall_seconds": 0.19144191598752514,
+      "median_throughput": 104.47032927367512,
+      "errors": 0
+    }
+  ]
+}
