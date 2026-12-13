@@ -1,18 +1,21 @@
 # контрактные проверки двух методов и ленивой обработки
 
+from collections.abc import Iterator
 from dataclasses import replace
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from online_school.comparison import compare_pair, eligible_pairs, top_candidates
 from online_school.errors import AnalysisError
 from online_school.features import FeatureBuilder
 from online_school.pipeline import iter_features
-from online_school.similarity_models import configuration_hash
+from online_school.similarity_models import configuration_hash, IndexedSubmission
 from tests.helpers import assignment, submission_data
 from online_school.parsing import validate_submission
 
 
-def indexed(code: str, identifier: str = 'a', student: str = 's1', template: str = ''):
+def indexed(code: str, identifier: str = 'a', student: str = 's1', template: str = '') -> IndexedSubmission:
     data = {**submission_data(), 'submission_id': identifier, 'student_id': student, 'code': code}
     return FeatureBuilder().build(validate_submission(data), template)
 
@@ -80,7 +83,7 @@ class SimilarityTests(unittest.TestCase):
 
     def test_pipeline_is_lazy_and_continues_after_error(self) -> None:
         consumed = []
-        def lines():
+        def lines() -> Iterator[str]:
             for line in (json.dumps(submission_data()), '{broken', json.dumps({**submission_data(), 'submission_id': 'b'})):
                 consumed.append(line)
                 yield line
@@ -91,6 +94,15 @@ class SimilarityTests(unittest.TestCase):
         self.assertEqual(len(consumed), 1)
         self.assertEqual(len(list(pipeline)), 1)
         self.assertEqual(errors[0]['line'], 2)
+
+    def test_feature_extraction_never_executes_received_code(self) -> None:
+        with TemporaryDirectory() as directory:
+            marker = Path(directory) / 'must-not-exist'
+            code = f'from pathlib import Path\nPath({str(marker)!r}).touch()'
+            result = indexed(code)
+            self.assertTrue(result.token.values)
+            self.assertTrue(result.ast.values)
+            self.assertFalse(marker.exists())
 
     def test_configuration_changes_with_template(self) -> None:
         self.assertNotEqual(configuration_hash((assignment(),)), configuration_hash((replace(assignment(), template_code='new'),)))

@@ -1,0 +1,18 @@
+{
+  "lab_1": {
+    "wheel": "online_school_core-0.1.0-py3-none-any.whl",
+    "python": "3.13.7",
+    "tests_passed": 30,
+    "installed_wheel_import": true,
+    "console_entry_point": true,
+    "pip_check": "No broken requirements found."
+  },
+  "lab_2": {
+    "wheel": "online_school_similarity-0.2.0-py3-none-any.whl",
+    "python": "3.13.7",
+    "tests_passed": 50,
+    "installed_wheel_import": true,
+    "console_entry_point": true,
+    "pip_check": "No broken requirements found."
+  }
+}

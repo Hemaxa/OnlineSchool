@@ -7,13 +7,13 @@ from online_school.evaluation import classification_metrics, evaluate, read_reco
 from online_school.errors import SchemaError
 from online_school.parsing import parse_assignments
 from online_school.pipeline import iter_features
-from online_school.similarity_models import configuration_hash
+from online_school.similarity_models import configuration_hash, IndexedSubmission
 from online_school.sources import JsonlSource
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def corpus():
+def corpus() -> tuple[list[IndexedSubmission], list[dict], list[dict], str]:
     assignments = parse_assignments((ROOT / 'data/similarity_assignments.json').read_text())
     errors = []
     with JsonlSource(ROOT / 'data/corpus.jsonl') as source:
