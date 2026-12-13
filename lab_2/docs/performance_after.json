@@ -1,0 +1,84 @@
+{
+  "python": "3.13.7",
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "seed": 20261213,
+  "repeats": 3,
+  "cache_size": 128,
+  "config_hash": "e5c4c273e5553a48ef63500f2629f807b6af26db55dbe7924053be606867364e",
+  "workload": "JSONL read + validate + token/AST index + top-k for one query with both methods",
+  "synthetic": "cyclic 45 example code bodies, fresh student/submission IDs; not quality data",
+  "rows": [
+    {
+      "size": 100,
+      "indexed": 100,
+      "comparisons_per_method": 97,
+      "feature_entries": 2143,
+      "cache_hits": 67,
+      "cache_misses": 33,
+      "runs": [
+        {
+          "wall_seconds": 0.03636954096145928,
+          "peak_bytes": 548801
+        },
+        {
+          "wall_seconds": 0.03579075000016019,
+          "peak_bytes": 528122
+        },
+        {
+          "wall_seconds": 0.035640374990180135,
+          "peak_bytes": 527308
+        }
+      ],
+      "wall_median_seconds": 0.03579075000016019,
+      "peak_median_bytes": 528122
+    },
+    {
+      "size": 1000,
+      "indexed": 1000,
+      "comparisons_per_method": 977,
+      "feature_entries": 22323,
+      "cache_hits": 967,
+      "cache_misses": 33,
+      "runs": [
+        {
+          "wall_seconds": 0.08973991603124887,
+          "peak_bytes": 1846247
+        },
+        {
+          "wall_seconds": 0.08941445901291445,
+          "peak_bytes": 1832174
+        },
+        {
+          "wall_seconds": 0.09056579205207527,
+          "peak_bytes": 1839081
+        }
+      ],
+      "wall_median_seconds": 0.08973991603124887,
+      "peak_median_bytes": 1839081
+    },
+    {
+      "size": 5000,
+      "indexed": 5000,
+      "comparisons_per_method": 4888,
+      "feature_entries": 112089,
+      "cache_hits": 4967,
+      "cache_misses": 33,
+      "runs": [
+        {
+          "wall_seconds": 0.3396779999602586,
+          "peak_bytes": 7865228
+        },
+        {
+          "wall_seconds": 0.3439540409599431,
+          "peak_bytes": 7882032
+        },
+        {
+          "wall_seconds": 0.3409132080269046,
+          "peak_bytes": 7863369
+        }
+      ],
+      "wall_median_seconds": 0.3409132080269046,
+      "peak_median_bytes": 7865228
+    }
+  ]
+}

@@ -35,7 +35,8 @@ def process(path: Path, assignments: tuple, builder: FeatureBuilder) -> dict:
     for method in ('token', 'ast'):
         top_candidates(index, query.submission_id, method, config)
     return {'indexed': len(index), 'comparisons_per_method': comparisons,
-            'feature_entries': sum(len(item.token.values) + len(item.ast.values) for item in index)}
+            'feature_entries': sum(len(item.token.values) + len(item.ast.values) for item in index),
+            'cache_hits': builder.hits, 'cache_misses': builder.misses}
 
 
 def main() -> None:
@@ -44,6 +45,7 @@ def main() -> None:
     parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--sizes', type=int, nargs='+', default=[100, 1000, 5000])
     parser.add_argument('--profile', action='store_true')
+    parser.add_argument('--cache-size', type=int, default=128)
     args = parser.parse_args()
     if args.repeats < 3 or any(size < 1 for size in args.sizes):
         parser.error('нужно минимум три повтора и положительные размеры')
@@ -51,7 +53,7 @@ def main() -> None:
     with JsonlSource('data/corpus.jsonl') as source:
         originals = [json.loads(line) for line in source]
     result = {'python': platform.python_version(), 'platform': platform.platform(), 'seed': SEED,
-              'repeats': args.repeats, 'config_hash': configuration_hash(assignments),
+              'repeats': args.repeats, 'cache_size': args.cache_size, 'config_hash': configuration_hash(assignments),
               'workload': 'JSONL read + validate + token/AST index + top-k for one query with both methods',
               'synthetic': 'cyclic 45 example code bodies, fresh student/submission IDs; not quality data',
               'rows': []}
@@ -68,7 +70,7 @@ def main() -> None:
                     stream.write(json.dumps(row, ensure_ascii=False) + '\n')
             if args.profile and size == 1000:
                 profiler = cProfile.Profile()
-                profiler.runcall(process, path, assignments, FeatureBuilder())
+                profiler.runcall(process, path, assignments, FeatureBuilder(args.cache_size))
                 profile_path = args.output.with_suffix('.profile.txt')
                 with profile_path.open('w') as stream:
                     pstats.Stats(profiler, stream=stream).strip_dirs().sort_stats('cumulative').print_stats(30)
@@ -77,7 +79,7 @@ def main() -> None:
                 gc.collect()
                 tracemalloc.start()
                 started = perf_counter()
-                counts = process(path, assignments, FeatureBuilder())
+                counts = process(path, assignments, FeatureBuilder(args.cache_size))
                 elapsed = perf_counter() - started
                 current, peak = tracemalloc.get_traced_memory()
                 tracemalloc.stop()

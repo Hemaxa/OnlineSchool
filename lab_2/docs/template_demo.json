@@ -1,0 +1,500 @@
+{
+  "original": {
+    "config_hash": "e5c4c273e5553a48ef63500f2629f807b6af26db55dbe7924053be606867364e",
+    "copy_pair": {
+      "left_id": "f1-v0",
+      "right_id": "f1-v1",
+      "method": "token",
+      "score": 1.0,
+      "status": "ok",
+      "review_required": null,
+      "evidence": [
+        {
+          "feature": "((1, 'print'), (55, '('), (1, 'sum'))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((1, 'sum'), (55, '('), (1, 'values'))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((1, 'values'), (55, ')'), (55, ')'))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((55, '('), (1, 'sum'), (55, '('))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((55, '('), (1, 'values'), (55, ')'))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        }
+      ],
+      "template_left": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "quote": "# разрешённый шаблон"
+        },
+        {
+          "start_line": 2,
+          "end_line": 2,
+          "quote": "values = [1, 2, 3]"
+        }
+      ],
+      "template_right": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "quote": "# разрешённый шаблон"
+        },
+        {
+          "start_line": 2,
+          "end_line": 2,
+          "quote": "values = [1, 2, 3]"
+        }
+      ],
+      "diagnostics": [],
+      "config_hash": "e5c4c273e5553a48ef63500f2629f807b6af26db55dbe7924053be606867364e",
+      "threshold": null,
+      "analyzer_version": "2.0.0",
+      "explanation": "Сходство требует ручного разбора и не доказывает нарушение; разрешённый шаблон исключён.",
+      "report_id": "2.0.0:e5c4c273e5553a48ef63500f2629f807b6af26db55dbe7924053be606867364e"
+    },
+    "template_pair": {
+      "left_id": "template-2",
+      "right_id": "template-3",
+      "method": "token",
+      "score": null,
+      "status": "insufficient_data",
+      "review_required": null,
+      "evidence": [],
+      "template_left": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "quote": "# разрешённый шаблон"
+        },
+        {
+          "start_line": 2,
+          "end_line": 2,
+          "quote": "values = [1, 2, 3]"
+        }
+      ],
+      "template_right": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "quote": "# разрешённый шаблон"
+        },
+        {
+          "start_line": 2,
+          "end_line": 2,
+          "quote": "values = [1, 2, 3]"
+        }
+      ],
+      "diagnostics": [],
+      "config_hash": "e5c4c273e5553a48ef63500f2629f807b6af26db55dbe7924053be606867364e",
+      "threshold": 0.07,
+      "analyzer_version": "2.0.0",
+      "explanation": "Сходство требует ручного разбора и не доказывает нарушение; разрешённый шаблон исключён.",
+      "report_id": "2.0.0:e5c4c273e5553a48ef63500f2629f807b6af26db55dbe7924053be606867364e"
+    }
+  },
+  "new_template": {
+    "config_hash": "c76a3d231e190f8398889dd7d6791deb74e540776962de61a0d960ad711fb569",
+    "copy_pair": {
+      "left_id": "f1-v0",
+      "right_id": "f1-v1",
+      "method": "token",
+      "score": null,
+      "status": "insufficient_data",
+      "review_required": null,
+      "evidence": [],
+      "template_left": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "quote": "# разрешённый шаблон"
+        },
+        {
+          "start_line": 2,
+          "end_line": 2,
+          "quote": "values = [1, 2, 3]"
+        },
+        {
+          "start_line": 3,
+          "end_line": 3,
+          "quote": "print(sum(values))"
+        }
+      ],
+      "template_right": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "quote": "# разрешённый шаблон"
+        },
+        {
+          "start_line": 2,
+          "end_line": 2,
+          "quote": "values = [1, 2, 3]"
+        },
+        {
+          "start_line": 3,
+          "end_line": 3,
+          "quote": "print(sum(values))"
+        }
+      ],
+      "diagnostics": [],
+      "config_hash": "c76a3d231e190f8398889dd7d6791deb74e540776962de61a0d960ad711fb569",
+      "threshold": null,
+      "analyzer_version": "2.0.0",
+      "explanation": "Сходство требует ручного разбора и не доказывает нарушение; разрешённый шаблон исключён.",
+      "report_id": "2.0.0:c76a3d231e190f8398889dd7d6791deb74e540776962de61a0d960ad711fb569"
+    },
+    "template_pair": {
+      "left_id": "template-2",
+      "right_id": "template-3",
+      "method": "token",
+      "score": null,
+      "status": "insufficient_data",
+      "review_required": null,
+      "evidence": [],
+      "template_left": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "quote": "# разрешённый шаблон"
+        },
+        {
+          "start_line": 2,
+          "end_line": 2,
+          "quote": "values = [1, 2, 3]"
+        }
+      ],
+      "template_right": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "quote": "# разрешённый шаблон"
+        },
+        {
+          "start_line": 2,
+          "end_line": 2,
+          "quote": "values = [1, 2, 3]"
+        }
+      ],
+      "diagnostics": [],
+      "config_hash": "c76a3d231e190f8398889dd7d6791deb74e540776962de61a0d960ad711fb569",
+      "threshold": 0.07,
+      "analyzer_version": "2.0.0",
+      "explanation": "Сходство требует ручного разбора и не доказывает нарушение; разрешённый шаблон исключён.",
+      "report_id": "2.0.0:c76a3d231e190f8398889dd7d6791deb74e540776962de61a0d960ad711fb569"
+    }
+  },
+  "without_template_control": {
+    "config_hash": "9b8f463b9d188a62d87c130741e456319fcec8ea82010db1a6f5b2f56c661d0d",
+    "copy_pair": {
+      "left_id": "f1-v0",
+      "right_id": "f1-v1",
+      "method": "token",
+      "score": 1.0,
+      "status": "ok",
+      "review_required": null,
+      "evidence": [
+        {
+          "feature": "((1, 'print'), (55, '('), (1, 'sum'))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((1, 'sum'), (55, '('), (1, 'values'))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((1, 'values'), (55, ')'), (55, ')'))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((1, 'values'), (55, '='), (55, '['))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((2, '1'), (55, ','), (2, '2'))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((2, '2'), (55, ','), (2, '3'))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((2, '3'), (55, ']'), (1, 'print'))",
+          "left": {
+            "start_line": 2,
+            "end_line": 3,
+            "quote": "values = [1, 2, 3]\nprint(sum(values))"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 3,
+            "quote": "values = [1, 2, 3]\nprint(sum(values))"
+          }
+        },
+        {
+          "feature": "((55, '('), (1, 'sum'), (55, '('))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((55, '('), (1, 'values'), (55, ')'))",
+          "left": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          },
+          "right": {
+            "start_line": 3,
+            "end_line": 3,
+            "quote": "print(sum(values))"
+          }
+        },
+        {
+          "feature": "((55, ','), (2, '2'), (55, ','))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        }
+      ],
+      "template_left": [],
+      "template_right": [],
+      "diagnostics": [],
+      "config_hash": "9b8f463b9d188a62d87c130741e456319fcec8ea82010db1a6f5b2f56c661d0d",
+      "threshold": null,
+      "analyzer_version": "2.0.0",
+      "explanation": "Сходство требует ручного разбора и не доказывает нарушение; разрешённый шаблон исключён.",
+      "report_id": "2.0.0:9b8f463b9d188a62d87c130741e456319fcec8ea82010db1a6f5b2f56c661d0d"
+    },
+    "template_pair": {
+      "left_id": "template-2",
+      "right_id": "template-3",
+      "method": "token",
+      "score": 1.0,
+      "status": "ok",
+      "review_required": true,
+      "evidence": [
+        {
+          "feature": "((1, 'values'), (55, '='), (55, '['))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((2, '1'), (55, ','), (2, '2'))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((2, '2'), (55, ','), (2, '3'))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((55, ','), (2, '2'), (55, ','))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((55, ','), (2, '3'), (55, ']'))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((55, '='), (55, '['), (2, '1'))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        },
+        {
+          "feature": "((55, '['), (2, '1'), (55, ','))",
+          "left": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          },
+          "right": {
+            "start_line": 2,
+            "end_line": 2,
+            "quote": "values = [1, 2, 3]"
+          }
+        }
+      ],
+      "template_left": [],
+      "template_right": [],
+      "diagnostics": [],
+      "config_hash": "9b8f463b9d188a62d87c130741e456319fcec8ea82010db1a6f5b2f56c661d0d",
+      "threshold": 0.07,
+      "analyzer_version": "2.0.0",
+      "explanation": "Сходство требует ручного разбора и не доказывает нарушение; разрешённый шаблон исключён.",
+      "report_id": "2.0.0:9b8f463b9d188a62d87c130741e456319fcec8ea82010db1a6f5b2f56c661d0d"
+    }
+  }
+}

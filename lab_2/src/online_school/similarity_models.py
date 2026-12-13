@@ -1,5 +1,7 @@
 # модели признаков, парного сравнения и версии конфигурации
 
+from collections.abc import Mapping
+from types import MappingProxyType
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
@@ -16,9 +18,13 @@ class SourceSpan:
 
 @dataclass(frozen=True)
 class CodeFeatures:
-    values: dict[str, SourceSpan]
+    values: Mapping[str, SourceSpan]
     template: tuple[SourceSpan, ...] = ()
     error: str | None = None
+
+    def __post_init__(self) -> None:
+        # общий кэш признаков не должен позволять менять чужой результат
+        object.__setattr__(self, 'values', MappingProxyType(dict(self.values)))
 
 
 @dataclass(frozen=True)
@@ -48,11 +54,12 @@ class PairReport:
     template_right: tuple[SourceSpan, ...]
     diagnostics: tuple[str, ...]
     config_hash: str
+    threshold: float | None = None
     analyzer_version: str = '2.0.0'
     explanation: str = 'Сходство требует ручного разбора и не доказывает нарушение; разрешённый шаблон исключён.'
 
     def to_dict(self) -> dict[str, object]:
-        return asdict(self)
+        return {**asdict(self), 'report_id': f'{self.analyzer_version}:{self.config_hash}'}
 
 
 # изменение шаблона меняет версию конфигурации даже при прежних идентификаторах

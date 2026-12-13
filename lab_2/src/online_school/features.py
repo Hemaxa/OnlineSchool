@@ -1,6 +1,7 @@
 # извлечение токеновых триграмм и нормализованных поддеревьев без запуска кода
 
 import ast
+from collections import OrderedDict
 import io
 import keyword
 import tokenize
@@ -85,9 +86,28 @@ def ast_features(code: str, filtered: str, template: tuple[SourceSpan, ...]) -> 
 
 
 class FeatureBuilder:
+    def __init__(self, cache_size: int = 128) -> None:
+        if cache_size < 0:
+            raise ValueError('Размер кэша не должен быть отрицательным.')
+        self.cache_size = cache_size
+        self._cache: OrderedDict[tuple[str, str, str], tuple[CodeFeatures, CodeFeatures]] = OrderedDict()
+        self.hits = 0
+        self.misses = 0
+
     def build(self, submission: Submission, template_code: str) -> IndexedSubmission:
+        # ключ включает точный исходник ради неизменности цитат и версию алгоритма
+        key = ('2.0.0', submission.code, template_code)
+        if self.cache_size and key in self._cache:
+            self.hits += 1
+            self._cache.move_to_end(key)
+            token, structural = self._cache[key]
+            return IndexedSubmission(submission, token, structural)
+        self.misses += 1
         filtered, template = strip_template(submission.code, template_code)
-        return IndexedSubmission(
-            submission, token_features(submission.code, filtered, template),
-            ast_features(submission.code, filtered, template),
-        )
+        token = token_features(submission.code, filtered, template)
+        structural = ast_features(submission.code, filtered, template)
+        if self.cache_size:
+            self._cache[key] = (token, structural)
+            if len(self._cache) > self.cache_size:
+                self._cache.popitem(last=False)
+        return IndexedSubmission(submission, token, structural)

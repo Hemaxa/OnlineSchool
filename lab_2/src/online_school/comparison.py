@@ -32,7 +32,7 @@ def compare_pair(
         left.submission.submission_id, right.submission.submission_id, method,
         score, 'insufficient_data' if score is None else 'ok',
         None if score is None or threshold is None else score >= threshold,
-        evidence, a.template, b.template, diagnostics, config_hash,
+        evidence, a.template, b.template, diagnostics, config_hash, threshold=threshold,
     )
 
 

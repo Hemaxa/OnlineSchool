@@ -1,0 +1,2303 @@
+{
+  "report_version": "2.0.0",
+  "config_hash": "9b8f463b9d188a62d87c130741e456319fcec8ea82010db1a6f5b2f56c661d0d",
+  "seed": 20261213,
+  "threshold_grid": "0.01..1.00 step 0.01; max tune f1, then max threshold",
+  "dataset": {
+    "submissions": 45,
+    "pairs": 102,
+    "families": {
+      "tune": [
+        "family-0",
+        "family-1",
+        "family-2",
+        "family-3",
+        "template-0",
+        "template-1"
+      ],
+      "evaluation": [
+        "family-4",
+        "family-5",
+        "family-6",
+        "family-7",
+        "foreign",
+        "template-2",
+        "template-3"
+      ]
+    },
+    "template_only_pairs": 18,
+    "split_pairs": {
+      "evaluation": 51,
+      "tune": 51
+    }
+  },
+  "methods": {
+    "token": {
+      "threshold": 0.35,
+      "tune": {
+        "confusion_matrix_decided": {
+          "tp": 31,
+          "fp": 4,
+          "tn": 11,
+          "fn": 5
+        },
+        "precision_decided": 0.8857142857142857,
+        "recall_decided": 0.8611111111111112,
+        "f1_decided": 0.8732394366197184,
+        "undetermined": {
+          "positive": 0,
+          "negative": 0
+        },
+        "undetermined_fraction": 0.0,
+        "recall_all_positives": 0.8611111111111112,
+        "total": 51
+      },
+      "evaluation": {
+        "confusion_matrix_decided": {
+          "tp": 24,
+          "fp": 1,
+          "tn": 14,
+          "fn": 12
+        },
+        "precision_decided": 0.96,
+        "recall_decided": 0.6666666666666666,
+        "f1_decided": 0.7868852459016393,
+        "undetermined": {
+          "positive": 0,
+          "negative": 0
+        },
+        "undetermined_fraction": 0.0,
+        "recall_all_positives": 0.6666666666666666,
+        "total": 51
+      },
+      "pairs": [
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v1",
+          "right_id": "f5-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "template-0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v1",
+          "right_id": "f2-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v0",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.1794871794871795,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v1",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v1",
+          "right_id": "f3-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.8823529411764706,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v3",
+          "right_id": "f4-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.35,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f1-v0",
+          "right_id": "f2-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.25,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v0",
+          "right_id": "f4-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3684210526315789,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f6-v0",
+          "right_id": "template-2",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.21212121212121213,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v1",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3220338983050847,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v0",
+          "right_id": "f3-v1",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v1",
+          "right_id": "f1-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.7777777777777778,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v0",
+          "right_id": "f7-v1",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v2",
+          "right_id": "f4-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.9285714285714286,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f5-v0",
+          "right_id": "f7-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.14925373134328357,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v3",
+          "right_id": "f7-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3064516129032258,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v2",
+          "right_id": "f0-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.2571428571428571,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f1-v0",
+          "right_id": "template-0",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.5,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v0",
+          "right_id": "f2-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v2",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3220338983050847,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v3",
+          "right_id": "f3-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.4883720930232558,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v1",
+          "right_id": "f1-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f2-v0",
+          "right_id": "f3-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.1590909090909091,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v1",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3469387755102041,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "f7-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.13043478260869565,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v0",
+          "right_id": "f5-v1",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v1",
+          "right_id": "f4-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f6-v0",
+          "right_id": "f7-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v1",
+          "right_id": "f6-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f5-v0",
+          "right_id": "template-2",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.18421052631578946,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v0",
+          "right_id": "f4-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f7-v0",
+          "right_id": "template-2",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.1794871794871795,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v3",
+          "right_id": "f2-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.3235294117647059,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v0",
+          "right_id": "f6-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v0",
+          "right_id": "f6-v1",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v2",
+          "right_id": "f0-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.8461538461538461,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v0",
+          "right_id": "f2-v1",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v0",
+          "right_id": "f3-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.5384615384615384,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "template-2",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.1794871794871795,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "f3-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.15555555555555556,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f1-v0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.5,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v0",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3469387755102041,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f2-v0",
+          "right_id": "template-0",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v2",
+          "right_id": "f3-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.5384615384615384,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v2",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3469387755102041,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v0",
+          "right_id": "f0-v1",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v1",
+          "right_id": "f0-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.8461538461538461,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v2",
+          "right_id": "f2-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.875,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v1",
+          "right_id": "f2-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.875,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v3",
+          "right_id": "f5-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3114754098360656,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "f6-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.14285714285714285,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v1",
+          "right_id": "f1-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v2",
+          "right_id": "f3-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.8823529411764706,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f1-v0",
+          "right_id": "f3-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.2571428571428571,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v2",
+          "right_id": "f1-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.7777777777777778,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "f1-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.2413793103448276,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v0",
+          "right_id": "f4-v1",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v2",
+          "right_id": "f7-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.9285714285714286,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f2-v0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v2",
+          "right_id": "f4-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3684210526315789,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f3-v0",
+          "right_id": "template-0",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.23333333333333334,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v2",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f6-v0",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.21212121212121213,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v1",
+          "right_id": "f5-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.9047619047619048,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v2",
+          "right_id": "f1-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v3",
+          "right_id": "f6-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.32075471698113206,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f7-v0",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.1794871794871795,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v0",
+          "right_id": "f2-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.3548387096774194,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v2",
+          "right_id": "f6-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8918918918918919,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f3-v0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.23333333333333334,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v1",
+          "right_id": "f0-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.2571428571428571,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "f5-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.11594202898550725,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f5-v0",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.18421052631578946,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v1",
+          "right_id": "f6-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8918918918918919,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v0",
+          "right_id": "f1-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v1",
+          "right_id": "f0-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v1",
+          "right_id": "f2-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.3548387096774194,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "f2-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.43333333333333335,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v0",
+          "right_id": "f5-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v0",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3220338983050847,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v0",
+          "right_id": "f7-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v3",
+          "right_id": "f0-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.23076923076923078,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.3181818181818182,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v0",
+          "right_id": "f0-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "template-0",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.3181818181818182,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v0",
+          "right_id": "f1-v1",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v1",
+          "right_id": "f7-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v0",
+          "right_id": "f3-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v3",
+          "right_id": "f1-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.7777777777777778,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v1",
+          "right_id": "f3-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v0",
+          "right_id": "f0-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.2571428571428571,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v0",
+          "right_id": "f1-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v1",
+          "right_id": "f7-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.9285714285714286,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v1",
+          "right_id": "f4-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3684210526315789,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v2",
+          "right_id": "f5-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.9047619047619048,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v1",
+          "right_id": "f4-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.9285714285714286,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f5-v0",
+          "right_id": "f6-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.18333333333333332,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "template-2",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v1",
+          "right_id": "f3-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.5384615384615384,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v2",
+          "right_id": "f2-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.3548387096774194,
+          "status": "ok",
+          "review_required": true
+        }
+      ],
+      "mistakes_or_abstentions": [
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v0",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v1",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v1",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3220338983050847,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v3",
+          "right_id": "f7-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3064516129032258,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v2",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3220338983050847,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v1",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3469387755102041,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v0",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3469387755102041,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v2",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3469387755102041,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v3",
+          "right_id": "f5-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3114754098360656,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v2",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v3",
+          "right_id": "f6-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.32075471698113206,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v0",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.3220338983050847,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "template-2",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        }
+      ]
+    },
+    "ast": {
+      "threshold": 0.66,
+      "tune": {
+        "confusion_matrix_decided": {
+          "tp": 36,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        },
+        "precision_decided": 0.972972972972973,
+        "recall_decided": 1.0,
+        "f1_decided": 0.9863013698630138,
+        "undetermined": {
+          "positive": 0,
+          "negative": 0
+        },
+        "undetermined_fraction": 0.0,
+        "recall_all_positives": 1.0,
+        "total": 51
+      },
+      "evaluation": {
+        "confusion_matrix_decided": {
+          "tp": 36,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        },
+        "precision_decided": 0.972972972972973,
+        "recall_decided": 1.0,
+        "f1_decided": 0.9863013698630138,
+        "undetermined": {
+          "positive": 0,
+          "negative": 0
+        },
+        "undetermined_fraction": 0.0,
+        "recall_all_positives": 1.0,
+        "total": 51
+      },
+      "pairs": [
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v1",
+          "right_id": "f5-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "template-0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v1",
+          "right_id": "f2-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v0",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.16666666666666666,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v1",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v1",
+          "right_id": "f3-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.6666666666666666,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v3",
+          "right_id": "f4-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8571428571428571,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f1-v0",
+          "right_id": "f2-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.25,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v0",
+          "right_id": "f4-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f6-v0",
+          "right_id": "template-2",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.2,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v1",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v0",
+          "right_id": "f3-v1",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v1",
+          "right_id": "f1-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.6666666666666666,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v0",
+          "right_id": "f7-v1",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v2",
+          "right_id": "f4-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8571428571428571,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f5-v0",
+          "right_id": "f7-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.08333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v3",
+          "right_id": "f7-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.875,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v2",
+          "right_id": "f0-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f1-v0",
+          "right_id": "template-0",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.5,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v0",
+          "right_id": "f2-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v2",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v3",
+          "right_id": "f3-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.6666666666666666,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v1",
+          "right_id": "f1-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f2-v0",
+          "right_id": "f3-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.25,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v1",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "f7-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.08333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v0",
+          "right_id": "f5-v1",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v1",
+          "right_id": "f4-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f6-v0",
+          "right_id": "f7-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.09090909090909091,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v1",
+          "right_id": "f6-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f5-v0",
+          "right_id": "template-2",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.16666666666666666,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v0",
+          "right_id": "f4-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f7-v0",
+          "right_id": "template-2",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.14285714285714285,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v3",
+          "right_id": "f2-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.75,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v0",
+          "right_id": "f6-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v0",
+          "right_id": "f6-v1",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v2",
+          "right_id": "f0-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.8333333333333334,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v0",
+          "right_id": "f2-v1",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v0",
+          "right_id": "f3-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "template-2",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.16666666666666666,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "f3-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.16666666666666666,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f1-v0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.5,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v0",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f2-v0",
+          "right_id": "template-0",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v2",
+          "right_id": "f3-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v2",
+          "right_id": "f6-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v0",
+          "right_id": "f0-v1",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v1",
+          "right_id": "f0-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.8333333333333334,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v2",
+          "right_id": "f2-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.75,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v1",
+          "right_id": "f2-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.75,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v3",
+          "right_id": "f5-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8571428571428571,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "f6-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.1,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v1",
+          "right_id": "f1-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v2",
+          "right_id": "f3-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.6666666666666666,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f1-v0",
+          "right_id": "f3-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v2",
+          "right_id": "f1-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.6666666666666666,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "f1-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.16666666666666666,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v0",
+          "right_id": "f4-v1",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v2",
+          "right_id": "f7-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.875,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f2-v0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.3333333333333333,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v2",
+          "right_id": "f4-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f3-v0",
+          "right_id": "template-0",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.5,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v2",
+          "right_id": "f5-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f6-v0",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.2,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v1",
+          "right_id": "f5-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8571428571428571,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v2",
+          "right_id": "f1-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v3",
+          "right_id": "f6-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8333333333333334,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f7-v0",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.14285714285714285,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v0",
+          "right_id": "f2-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v2",
+          "right_id": "f6-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8333333333333334,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f3-v0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.5,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v1",
+          "right_id": "f0-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f4-v0",
+          "right_id": "f5-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.09090909090909091,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f5-v0",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 0.16666666666666666,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f6-v1",
+          "right_id": "f6-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8333333333333334,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v0",
+          "right_id": "f1-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v1",
+          "right_id": "f0-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v1",
+          "right_id": "f2-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "f2-v0",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.14285714285714285,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v0",
+          "right_id": "f5-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v0",
+          "right_id": "f7-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v0",
+          "right_id": "f7-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v3",
+          "right_id": "f0-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.8333333333333334,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "template-1",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.2,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v0",
+          "right_id": "f0-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f0-v0",
+          "right_id": "template-0",
+          "split": "tune",
+          "template_only": true,
+          "score": 0.2,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v0",
+          "right_id": "f1-v1",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v1",
+          "right_id": "f7-v2",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v0",
+          "right_id": "f3-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v3",
+          "right_id": "f1-v4",
+          "split": "tune",
+          "template_only": false,
+          "score": 0.6666666666666666,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v1",
+          "right_id": "f3-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f0-v0",
+          "right_id": "f0-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f1-v0",
+          "right_id": "f1-v2",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f7-v1",
+          "right_id": "f7-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.875,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v1",
+          "right_id": "f4-v3",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f5-v2",
+          "right_id": "f5-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8571428571428571,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f4-v1",
+          "right_id": "f4-v4",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.8571428571428571,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "f5-v0",
+          "right_id": "f6-v0",
+          "split": "evaluation",
+          "template_only": false,
+          "score": 0.1,
+          "status": "ok",
+          "review_required": false
+        },
+        {
+          "derivation_relation": false,
+          "left_id": "template-2",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f3-v1",
+          "right_id": "f3-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        },
+        {
+          "derivation_relation": true,
+          "left_id": "f2-v2",
+          "right_id": "f2-v3",
+          "split": "tune",
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        }
+      ],
+      "mistakes_or_abstentions": [
+        {
+          "derivation_relation": false,
+          "left_id": "template-2",
+          "right_id": "template-3",
+          "split": "evaluation",
+          "template_only": true,
+          "score": 1.0,
+          "status": "ok",
+          "review_required": true
+        }
+      ]
+    }
+  },
+  "warning": "Учебное происхождение примеров, не вердикт о плагиате и не оценка на реальных студентах."
+}
