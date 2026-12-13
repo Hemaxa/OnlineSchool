@@ -1,0 +1,77 @@
+{
+  "python": "3.13.7",
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "seed": 20261213,
+  "repeats": 3,
+  "config_hash": "e5c4c273e5553a48ef63500f2629f807b6af26db55dbe7924053be606867364e",
+  "workload": "JSONL read + validate + token/AST index + top-k for one query with both methods",
+  "synthetic": "cyclic 45 example code bodies, fresh student/submission IDs; not quality data",
+  "rows": [
+    {
+      "size": 100,
+      "indexed": 100,
+      "comparisons_per_method": 97,
+      "feature_entries": 2143,
+      "runs": [
+        {
+          "wall_seconds": 0.08506399998441339,
+          "peak_bytes": 1070924
+        },
+        {
+          "wall_seconds": 0.08362891699653119,
+          "peak_bytes": 1051462
+        },
+        {
+          "wall_seconds": 0.08281220804201439,
+          "peak_bytes": 1052305
+        }
+      ],
+      "wall_median_seconds": 0.08362891699653119,
+      "peak_median_bytes": 1052305
+    },
+    {
+      "size": 1000,
+      "indexed": 1000,
+      "comparisons_per_method": 977,
+      "feature_entries": 22323,
+      "runs": [
+        {
+          "wall_seconds": 0.8933113329694606,
+          "peak_bytes": 9111356
+        },
+        {
+          "wall_seconds": 0.8716325410059653,
+          "peak_bytes": 9109872
+        },
+        {
+          "wall_seconds": 0.872267916041892,
+          "peak_bytes": 9110693
+        }
+      ],
+      "wall_median_seconds": 0.872267916041892,
+      "peak_median_bytes": 9110693
+    },
+    {
+      "size": 5000,
+      "indexed": 5000,
+      "comparisons_per_method": 4888,
+      "feature_entries": 112089,
+      "runs": [
+        {
+          "wall_seconds": 4.417116000025999,
+          "peak_bytes": 45032273
+        },
+        {
+          "wall_seconds": 4.388346707972232,
+          "peak_bytes": 45032061
+        },
+        {
+          "wall_seconds": 4.419690749957226,
+          "peak_bytes": 45031993
+        }
+      ],
+      "wall_median_seconds": 4.417116000025999,
+      "peak_median_bytes": 45032061
+    }
+  ]
+}
