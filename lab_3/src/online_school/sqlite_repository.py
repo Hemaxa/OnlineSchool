@@ -138,6 +138,10 @@ class SQLiteRepository(JobRepository):
                 data = json.dumps(report.to_dict(), ensure_ascii=False, allow_nan=False)
                 self._db.execute("INSERT INTO reports VALUES (?, ?)", (job.job_id, data))
 
+    def has_unfinished(self) -> bool:
+        query = "SELECT 1 FROM jobs WHERE status IN ('pending', 'running') LIMIT 1"
+        return self._db.execute(query).fetchone() is not None
+
     def recover(self) -> int:
         with self._db:
             cursor = self._db.execute("""
@@ -151,7 +155,11 @@ class SQLiteRepository(JobRepository):
 def open_repository(path: Path, *, analyze: bool = False) -> Iterator[SQLiteRepository]:
     # отдельная блокировка не мешает другому процессу читать текущий статус
     with closing(SQLiteRepository(path)) as repository:
-        with closing(sqlite3.connect(f"{path}.lock", timeout=0)) as lock:
+        if not analyze and not repository.has_unfinished():
+            yield repository
+            return
+        # даём короткой проверке восстановления закончиться перед запуском пакета
+        with closing(sqlite3.connect(f"{path}.lock", timeout=0.25 if analyze else 0)) as lock:
             try:
                 lock.execute("BEGIN IMMEDIATE")
             except sqlite3.OperationalError as error:
