@@ -50,3 +50,17 @@ class RunnerTests(unittest.IsolatedAsyncioTestCase):
         runner = Runner(self.store, plugins={"test": Plugin("2", BrokenAnalyzer)})
         done, = await runner.run(self.store.pending())
         self.assertEqual((done.error_code, done.attempt_no), ("plugin_version", 1))
+
+    async def test_report_write_error_has_a_finite_budget(self) -> None:
+        from online_school.analyzers import LengthAnalyzer
+
+        submission = self.store.get("sub-001")
+        job = self.store.enqueue(submission, assignment(), "length", "1.0.0",
+                                 RetryPolicy(2, 0, 0), "save-error", uuid4().hex)
+        self.store.db.execute("""
+            CREATE TRIGGER reject BEFORE INSERT ON reports BEGIN SELECT RAISE(ABORT, 'fail'); END
+        """)
+        runner = Runner(self.store, plugins={"length": Plugin("1.0.0", LengthAnalyzer)})
+        done, = await runner.run([job])
+        self.assertEqual((done.status, done.error_code, done.attempt_no), ("failed", "save_error", 2))
+        self.assertEqual(self.store.db.execute("SELECT COUNT(*) FROM reports").fetchone()[0], 0)

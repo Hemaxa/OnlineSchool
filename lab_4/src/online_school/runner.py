@@ -6,6 +6,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from contextlib import AsyncExitStack
 from time import time
 import random
+import sqlite3
 
 from online_school.journal import Job, Journal
 from online_school.plugins import Plugin, analyze, registry
@@ -69,7 +70,16 @@ class Runner:
                     else:
                         if self.checkpoint:
                             self.checkpoint("before-save")
-                        job = self.journal.save(job, report)
+                        try:
+                            job = self.journal.save(job, report)
+                        except sqlite3.Error:
+                            # после неоднозначного сбоя проверяем, успела ли пройти фиксация
+                            job = self.journal.job(job.job_id)
+                            if job.status == "running":
+                                job = self._retry(job, "save_error")
+                                continue
+                            if job.status != "awaiting_ack":
+                                return
                         if self.checkpoint:
                             self.checkpoint("after-save")
                         self.journal.acknowledge(job)
@@ -91,7 +101,10 @@ class Runner:
                     factory = ProcessPoolExecutor if plugin.cpu else ThreadPoolExecutor
                     pools[plugin.cpu] = factory(max_workers=self.concurrency)
                     stack.push_async_callback(asyncio.to_thread, pools[plugin.cpu].shutdown, cancel_futures=True)
-            async with asyncio.TaskGroup() as group:
-                for job in waiting:
-                    group.create_task(self._process(job, slots, pools))
+            try:
+                async with asyncio.TaskGroup() as group:
+                    for job in waiting:
+                        group.create_task(self._process(job, slots, pools))
+            except* sqlite3.Error as errors:
+                raise sqlite3.DatabaseError("Журнал недоступен.") from errors
         return [self.journal.job(job_id) for job_id in unique]
