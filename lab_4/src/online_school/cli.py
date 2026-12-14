@@ -9,6 +9,7 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
+from online_school.backup import copy_database
 from online_school.errors import NotFoundError, QueueFullError, SchoolError
 from online_school.intake import IntakeService, import_submissions
 from online_school.journal import Job, Journal, open_journal
@@ -59,6 +60,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     student.add_argument("--student-id", required=True)
     diag = commands.add_parser("diagnostics", help="вывести журнал и сводку")
     diag.add_argument("--jsonl", action="store_true", help="вывести по строке на событие")
+    commands.add_parser("backup", help="сохранить снимок базы").add_argument("target", type=Path)
+    commands.add_parser("restore", help="восстановить в новую базу").add_argument("source", type=Path)
     args = parser.parse_args(argv)
     if args.command in ("analyze", "recover") and not 1 <= args.concurrency_limit <= 32:
         parser.error("число исполнителей должно быть от 1 до 32")
@@ -152,8 +155,15 @@ def execute(args: argparse.Namespace, store: Journal) -> tuple[dict, int]:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
-        with open_journal(args.db, worker=args.command in ("analyze", "recover")) as store:
-            output, code = execute(args, store)
+        if args.command in ("backup", "restore"):
+            if args.command == "backup":
+                copy_database(args.db, args.target)
+            else:
+                copy_database(args.source, args.db)
+            output, code = {"operation": args.command, "status": "succeeded"}, 0
+        else:
+            with open_journal(args.db, worker=args.command in ("analyze", "recover")) as store:
+                output, code = execute(args, store)
     except KeyboardInterrupt:
         output, code = {"code": "cancelled"}, 130
     except SchoolError as error:
