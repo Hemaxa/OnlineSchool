@@ -1,0 +1,12 @@
+[
+  {
+    "assignment_id": "python-1",
+    "title": "Сумма чисел",
+    "requirements": [
+      "Найти сумму элементов списка.",
+      "Описать решение."
+    ],
+    "template_text": "",
+    "template_code": "# Разрешённый шаблон\n\nnumbers = [1, 2, 3]\n"
+  }
+]
