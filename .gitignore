@@ -9,3 +9,6 @@ dist/
 *.sqlite3-*
 *.sqlite3.lock
 *.sqlite3.lock-*
+
+lab_4/verification.json
+lab_4/local-benchmark.json
