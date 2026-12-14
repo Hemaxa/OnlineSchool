@@ -70,6 +70,10 @@ class Job:
     next_run: float = 0
     error_code: str | None = None
 
+    @property
+    def unfinished(self) -> bool:
+        return self.status in TRANSITIONS
+
     def public(self) -> dict:
         return {key: value for key, value in vars(self).items() if key not in ("assignment", "policy")}
 
