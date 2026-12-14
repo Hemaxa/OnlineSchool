@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+from dataclasses import asdict
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ from online_school.parsing import parse_assignments
 from online_school.plugins import registry
 from online_school.policy import RetryPolicy
 from online_school.repositories import InMemoryAssignmentRepository
+from online_school.review import OUTCOMES, decide, history, student_view
 from online_school.runner import Runner
 from online_school.sources import JsonlSource
 
@@ -45,6 +47,16 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     analyze.add_argument("--crash", choices=["before-save", "after-save"], help="демонстрация аварийного выхода")
     lookup_args(commands.add_parser("status", help="показать состояние задания"))
     lookup_args(commands.add_parser("report", help="показать отчёт с основаниями"))
+    decision = commands.add_parser("decide", help="сохранить ручное решение преподавателя")
+    lookup_args(decision)
+    decision.add_argument("--teacher-id", required=True)
+    decision.add_argument("--outcome", choices=OUTCOMES, required=True)
+    decision.add_argument("--rationale", default="")
+    decision.add_argument("--feedback", default="")
+    lookup_args(commands.add_parser("history", help="история решений по отчёту"))
+    student = commands.add_parser("student", help="показать отчёт и открытый комментарий студенту")
+    lookup_args(student)
+    student.add_argument("--student-id", required=True)
     diag = commands.add_parser("diagnostics", help="вывести журнал и сводку")
     diag.add_argument("--jsonl", action="store_true", help="вывести по строке на событие")
     args = parser.parse_args(argv)
@@ -125,7 +137,16 @@ def execute(args: argparse.Namespace, store: Journal) -> tuple[dict, int]:
     job = lookup(args, store)
     if args.command == "status":
         return job.public(), 0
-    return store.report(job), 0
+    if args.command == "decide":
+        decision = decide(store, job, args.teacher_id, args.outcome, args.rationale, args.feedback)
+        return asdict(decision), 0
+    if args.command == "history":
+        return {"decisions": history(store, job)}, 0
+    if args.command == "student":
+        return student_view(store, job, args.student_id), 0
+    report = store.report(job)
+    submission = store.get(job.submission_id)
+    return {**report, "ai_declaration": asdict(submission.ai_declaration)}, 0
 
 
 def main(argv: list[str] | None = None) -> int:

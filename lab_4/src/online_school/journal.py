@@ -44,6 +44,18 @@ CREATE TABLE IF NOT EXISTS reports (
 PRAGMA user_version = 4;
 """
 
+REVIEW_SCHEMA = """
+CREATE TABLE IF NOT EXISTS decisions (
+    decision_id TEXT PRIMARY KEY, report_id TEXT NOT NULL REFERENCES reports,
+    teacher_id TEXT NOT NULL, outcome TEXT NOT NULL,
+    rationale TEXT NOT NULL, created_at TEXT NOT NULL, feedback TEXT NOT NULL,
+    CHECK (outcome IN ('no_issue', 'needs_clarification', 'policy_violation')),
+    CHECK (outcome != 'policy_violation' OR length(trim(rationale)) > 0)
+);
+CREATE INDEX IF NOT EXISTS decisions_by_report ON decisions (report_id);
+PRAGMA user_version = 5;
+"""
+
 TRANSITIONS = {
     "pending": {"running", "cancelled"},
     "running": {"awaiting_ack", "retry_wait", "failed", "timed_out", "cancelled"},
@@ -100,10 +112,11 @@ class Journal:
             self.db.execute("PRAGMA foreign_keys = ON")
             version = self.db.execute("PRAGMA user_version").fetchone()[0]
             tables = self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table'").fetchone()
-            if version != 4 and (version or tables):
+            if version not in (4, 5) and (version or tables):
                 raise StateError("Нужна новая база или база ЛР 4.", "db")
-            if version == 0:
-                self.db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA + "\nCOMMIT;")
+            if version in (0, 4):
+                schema = (SCHEMA if version == 0 else "") + REVIEW_SCHEMA
+                self.db.executescript("BEGIN IMMEDIATE;\n" + schema + "\nCOMMIT;")
         except (sqlite3.Error, StateError):
             self.close()
             raise

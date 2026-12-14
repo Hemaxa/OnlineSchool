@@ -7,6 +7,7 @@ from math import isfinite
 
 from online_school.analyzers import LengthAnalyzer, TemplateAnalyzer
 from online_school.contracts import AnalysisContext, Analyzer
+from online_school.declaration import DeclarationAnalyzer
 from online_school.features import FeatureBuilder
 from online_school.models import AnalysisReport, Assignment, Evidence, RubricFeedback, Submission
 from online_school.policy import PermanentError, TransientError
@@ -52,6 +53,7 @@ def registry() -> dict[str, Plugin]:
         "length": Plugin("1.0.0", LengthAnalyzer),
         "template": Plugin("1.0.0", TemplateAnalyzer),
         "features": Plugin("2.0.0", FeatureAnalyzer, cpu=True),
+        "declaration": Plugin("1.0.0", DeclarationAnalyzer),
         "unstable": Plugin("1.0.0", UnstableAnalyzer),
     }
 
