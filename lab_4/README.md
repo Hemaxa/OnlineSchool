@@ -8,7 +8,7 @@
 
 [Все работы](../README.md) · [Задание](../assignments/lab_4.pdf) · [Отчёт](REPORT.md) · [Использование ИИ](AI_USAGE.md)
 
-[Установка](#установка) · [Быстрый запуск](#быстрый-запуск) · [Принцип работы](#как-это-работает) · [Структура](#структура-проекта) · [Проверка](#проверка-и-измерения) · [Защита](#на-защите)
+[Установка](#установка) · [Быстрый запуск](#быстрый-запуск) · [Принцип работы](#как-это-работает) · [Структура](#структура-проекта) · [Проверка](#проверка-и-измерения)
 
 ## Установка
 
@@ -145,38 +145,6 @@ python scripts/verify_release.py --output verification.json
 Для сборки своего wheel из `lab_4` выполните `python -m pip wheel --no-deps . -w dist`.
 Сборка требует setuptools. Готовый релиз устанавливается без сети.
 Подключение нового анализатора разобрано в [описании API](docs/PLUGIN_API.md).
-
-## На защите
-
-После быстрого запуска воспроизведите две остановки. Команды с `--crash`
-намеренно завершаются с кодом `75`. Запускайте их отдельно без `set -e`.
-Для новой демонстрации возьмите новые ключи.
-
-```bash
-online-school-lab4 analyze sub-001 --key crash-1 --crash before-save
-online-school-lab4 status --key crash-1
-online-school-lab4 recover
-online-school-lab4 analyze sub-002 --key crash-2 --crash after-save
-online-school-lab4 status --key crash-2
-online-school-lab4 recover
-online-school-lab4 recover
-```
-
-В первом случае анализ повторится, во втором сохранённый отчёт получит
-подтверждение. Последний запуск вернёт `jobs=[]`.
-
-Для изменения требования разрешите строку `print(sum(numbers))`.
-В [расширенном шаблоне](data/assignments_extended.json) она уже добавлена.
-
-```bash
-online-school-lab4 analyze sub-003 --key extended --assignments data/assignments_extended.json
-online-school-lab4 report --key extended
-python -m unittest tests.test_review.ReviewTests.test_extended_template_changes_only_new_report -v
-```
-
-В новом отчёте доля шаблона увеличится с 0,4 до 0,6. Прежний отчёт
-`review-1` останется неизменным. [Схема, переходы и ограничения](REPORT.md)
-помогут объяснить поведение исполнителя.
 
 ---
 
