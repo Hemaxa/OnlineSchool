@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "online-school-core"
 version = "0.1.0"
-description = "ЛР 1: приём работ и расширяемые анализаторы, Python Core"
+description = "ЛР 1. Приём работ и расширяемые анализаторы, Python Core"
 requires-python = ">=3.11"
 dependencies = []
 

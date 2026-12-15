@@ -2,8 +2,8 @@
   "check": "automated",
   "python": "3.13.7",
   "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
-  "wheel": "online_school_release-1.0.0-py3-none-any.whl",
-  "sha256": "3221ff0f46c4004968a4b0739282e9c8ba1e6ff5c91988814febac7f5a3ae44d",
+  "wheel": "online_school_release-1.0.1-py3-none-any.whl",
+  "sha256": "37214f6846c055fbb1c781b0ddd76935864dad332da63658adeade54ec89f5fa",
   "installed_in_clean_venv": true,
   "pip_check": "No broken requirements found.",
   "tests_passed": 36,
@@ -20,7 +20,7 @@
   "restored_report_equal": true,
   "commands": [
     {
-      "command": "python -m pip install --no-index --no-deps online_school_release-1.0.0-py3-none-any.whl",
+      "command": "python -m pip install --no-index --no-deps online_school_release-1.0.1-py3-none-any.whl",
       "exit_code": 0
     },
     {

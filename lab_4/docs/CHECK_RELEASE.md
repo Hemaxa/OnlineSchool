@@ -6,6 +6,9 @@
 3.11 или новее с `venv` и `pip` и файлы тега `release-1.0`.
 После получения файлов подключение к сети не требуется. Команды рассчитаны
 на macOS или Linux. Запускайте их в терминале из каталога `lab_4`.
+В теге `release-1.0` находится wheel **1.0.0**. Для проверки исправленной
+сборки **1.0.1** используйте все файлы из `main` и укажите эту версию в бланке.
+Проверяйте каждую версию в отдельном каталоге.
 
 ## 1. Автоматический прогон
 
@@ -30,7 +33,7 @@ cp -R release data config "$work/"
 cd "$work"
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --no-index --no-deps release/online_school_release-1.0.0-py3-none-any.whl
+python -m pip install --no-index --no-deps release/*.whl
 python -m pip check
 online-school-lab4 submit data/submissions.jsonl
 online-school-lab4 analyze sub-003 --key review

@@ -1,7 +1,8 @@
-# проверка состава сдачи в самих тегах, включая установочный пакет
+# сверка тегов, примеров и установочных пакетов с исходниками
 
 from hashlib import sha256
 from io import BytesIO
+import json
 from pathlib import Path
 import subprocess
 from zipfile import ZipFile
@@ -34,24 +35,57 @@ def verify_lab(number: int) -> None:
     print(f"{tag} — комплект и этапы проверены")
 
 
-def verify_wheel() -> None:
-    ref = "refs/tags/release-1.0"
-    require(git("rev-parse", ref + "^{}") == git("rev-parse", "refs/tags/lab-4^{}"),
-            "Теги lab-4 и release-1.0 указывают на разные коммиты.")
-    prefix = f"{ref}:lab_4/"
-    digest, filename = git("show", prefix + "release/SHA256SUMS").decode().split()
-    data = git("show", prefix + "release/" + filename)
+def verify_examples() -> None:
+    paths = sorted(ROOT.glob("lab_*/data/*.jsonl"))
+    for path in paths:
+        name = path.relative_to(ROOT)
+        require(path.stat().st_size > 0, f"{name} — пустой файл")
+        with path.open(encoding="utf-8") as lines:
+            for number, line in enumerate(lines, 1):
+                # в двух учебных файлах первая строка испорчена намеренно
+                if path.name == "invalid_submissions.jsonl" and number == 1:
+                    require(line.rstrip() == "{broken", f"{name}:1 — изменён пример ошибки JSON")
+                    continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    raise SystemExit(f"{name}:{number} — ожидается один объект JSON на строку") from None
+                require(isinstance(record, dict), f"{name}:{number} — ожидается объект JSON")
+    print(f"Проверено файлов JSONL: {len(paths)}.")
+
+
+def verify_wheel(tag: str | None = None) -> None:
+    root = ROOT / "lab_4"
+
+    def read(path: str) -> bytes:
+        if tag:
+            return git("show", f"refs/tags/{tag}:lab_4/{path}")
+        return (root / path).read_bytes()
+
+    digest, filename = read("release/SHA256SUMS").decode().split()
+    data = read("release/" + filename)
     require(sha256(data).hexdigest() == digest, "Не совпадает контрольная сумма wheel.")
-    files = git("ls-tree", "-r", "--name-only", ref, "lab_4/src/online_school").decode().splitlines()
+    protocol = json.loads(read("docs/verification.json"))
+    require((protocol["wheel"], protocol["sha256"]) == (filename, digest),
+            "Протокол проверки относится к другой сборке.")
+    if tag:
+        paths = git("ls-tree", "-r", "--name-only", f"refs/tags/{tag}:lab_4/src/online_school")
+        modules = {"online_school/" + p for p in paths.decode().splitlines() if p.endswith(".py")}
+    else:
+        modules = {p.relative_to(root / "src").as_posix() for p in (root / "src/online_school").rglob("*.py")}
     with ZipFile(BytesIO(data)) as wheel:
-        for path in files:
-            if path.endswith(".py"):
-                source = git("show", f"{ref}:{path}")
-                require(wheel.read(path.removeprefix("lab_4/src/")) == source, f"Отличается {path}")
-    print("release-1.0 — хеш wheel и содержимое модулей проверены")
+        packaged = {name for name in wheel.namelist() if name.endswith(".py")}
+        require(packaged == modules, f"Различается набор модулей: {sorted(packaged ^ modules)}")
+        for path in sorted(modules):
+            require(wheel.read(path) == read("src/" + path), f"Отличается {path}")
+    print(f"{tag or 'Рабочая копия'} — хеш, протокол и содержимое wheel проверены")
 
 
 if __name__ == "__main__":
+    verify_examples()
+    verify_wheel()
     for index in range(1, 5):
         verify_lab(index)
-    verify_wheel()
+    require(git("rev-parse", "refs/tags/release-1.0^{}") == git("rev-parse", "refs/tags/lab-4^{}"),
+            "Теги lab-4 и release-1.0 указывают на разные коммиты.")
+    verify_wheel("release-1.0")

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "online-school-similarity"
 version = "0.2.0"
-description = "ЛР 2: сходство и оценка качества, Python Core"
+description = "ЛР 2. Анализ сходства и оценка качества, Python Core"
 requires-python = ">=3.11"
 dependencies = []
 
