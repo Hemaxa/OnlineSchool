@@ -5,11 +5,13 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 
+
 # сведения об использовании ИИ
 @dataclass(frozen=True)
 class AIDeclaration:
     used: bool
     description: str
+
 
 # данные об одной сдаче
 @dataclass(frozen=True)
@@ -30,7 +32,8 @@ class Submission:
         canonical_json = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         return sha256(canonical_json.encode("utf-8")).hexdigest()
 
-# условия задания и разрешенные шаблоны его выполнения
+
+# условия задания и разрешённые шаблоны
 @dataclass(frozen=True)
 class Assignment:
     assignment_id: str
@@ -39,11 +42,13 @@ class Assignment:
     template_text: str
     template_code: str
 
+
 # принятая сдача и признак дубликата
 @dataclass(frozen=True)
 class Acceptance:
     submission: Submission
     duplicate: bool
+
 
 # ответы и ошибки отдельных строк
 @dataclass
@@ -55,12 +60,14 @@ class ImportReport:
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
 
+
 # пояснения по одному критерию оценивания
 @dataclass(frozen=True)
 class RubricFeedback:
     criterion: str
     message: str
     score: float | None = None
+
 
 # исходный фрагмент, в котором найдено совпадение
 @dataclass(frozen=True)
@@ -69,6 +76,7 @@ class Evidence:
     start_line: int
     end_line: int
     quote: str
+
 
 # результаты одного анализатора для одной сдачи
 @dataclass(frozen=True)

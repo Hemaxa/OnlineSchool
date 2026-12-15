@@ -6,28 +6,46 @@ from pathlib import Path
 import tokenize
 
 
-def main() -> int:
-    root = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+SKIP = {".venv", ".git", "__pycache__", "build", "dist"}
+
+
+def check_comments(source: str) -> list[tuple[int, str]]:
     problems = []
-    count = 0
-    for path in root.rglob('*.py'):
-        if any(part in {'.venv', '.git', '__pycache__', 'build', 'dist'} or part.endswith('.egg-info') for part in path.parts):
+    previous = None
+    for token in tokenize.generate_tokens(StringIO(source).readline):
+        if token.type != tokenize.COMMENT:
             continue
-        count += 1
-        text = path.read_text(encoding='utf-8')
-        for token in tokenize.generate_tokens(StringIO(text).readline):
-            if token.type == tokenize.COMMENT:
-                first = next((letter for letter in token.string if letter.isalpha()), None)
-                if first is not None and not first.islower():
-                    problems.append(f'{path.relative_to(root)}:{token.start[0]}: комментарий начинается с большой буквы')
-        for node in ast.walk(ast.parse(text)):
-            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and ast.get_docstring(node):
-                problems.append(f'{path.relative_to(root)}:{getattr(node, "lineno", 1)}: вместо docstring нужен комментарий через #')
-    for problem in problems:
-        print(problem)
-    print(f'Проверено файлов: {count}; нарушений: {len(problems)}')
-    return int(bool(problems))
+        line, column = token.start
+        prefix = token.line[:column]
+        if not token.string.startswith("# ") or not token.string[2:3].islower():
+            problems.append((line, "после # нужны пробел и строчная буква"))
+        if prefix.strip() and not prefix.endswith("  "):
+            problems.append((line, "перед комментарием после кода нужны два пробела"))
+        if previous == line - 1 and not prefix.strip():
+            problems.append((line, "объедините пояснение в одну строку"))
+        previous = line if not prefix.strip() else None
+
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+            problems.append((node.lineno, "для пояснения используйте однострочный комментарий через #"))
+    return problems
 
 
-if __name__ == '__main__':
+def main() -> int:
+    files = 0
+    total = 0
+    for path in sorted(ROOT.rglob("*.py")):
+        relative = path.relative_to(ROOT)
+        if any(part in SKIP or part.endswith(".egg-info") for part in relative.parts):
+            continue
+        files += 1
+        for line, message in check_comments(path.read_text(encoding="utf-8")):
+            print(f"{relative}:{line}: {message}")
+            total += 1
+    print(f"Проверено файлов: {files}. Нарушений: {total}.")
+    return int(bool(total))
+
+
+if __name__ == "__main__":
     raise SystemExit(main())

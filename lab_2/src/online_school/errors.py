@@ -3,7 +3,6 @@
 class SchoolError(Exception):
     code: str = "school_error"
 
-    # принимает сообщение и необязательное название поля:
     def __init__(self, message: str, field: str | None = None) -> None:
         super().__init__(message)
         self.message = message
@@ -13,18 +12,21 @@ class SchoolError(Exception):
     def to_dict(self) -> dict[str, str | None]:
         return {"code": self.code, "field": self.field, "message": self.message}
 
-# подклассы конкретных ошибок (разновидности SchoolError)
-# исходную строку нельзя разобрать как допустимый
+
+# строку не удалось разобрать как JSON
 class FormatError(SchoolError):
     code = "invalid_json"
 
-# json разобран, но данные нарушают правила
+
+# структура данных не соответствует схеме
 class SchemaError(SchoolError):
     code = "schema_error"
+
 
 # существующий ID связан с другими данными
 class ConflictError(SchoolError):
     code = "conflict"
+
 
 # неизвестный анализатор или сбой при его запуске
 class AnalysisError(SchoolError):

@@ -1,4 +1,4 @@
-# protocol описывает нужные методы, не требуя наследоваться от него.
+# контракты Protocol задают сигнатуры методов без общего базового класса
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -35,5 +35,5 @@ class Analyzer(Protocol):
     def analyze(self, submission: Submission, context: AnalysisContext) -> AnalysisReport: ...
 
 
-# фабрика здесь — обычный вызываемый объект без аргументов, например класс.
+# фабрика здесь — обычный вызываемый объект без аргументов, например класс
 AnalyzerFactory = Callable[[], Analyzer]

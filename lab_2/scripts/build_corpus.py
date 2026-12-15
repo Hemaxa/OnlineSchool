@@ -81,7 +81,7 @@ def main() -> None:
                 or left['student_id'] == right['student_id']):
             continue
         related = a['family_id'] == b['family_id']
-        # для независимых семей берём исходники, а производные используем для положительных пар
+        # для независимых семейств берём оригиналы, для родственных пар добавляем производные
         if not related and (a['transformation'] not in ('original', 'template_only')
                             or b['transformation'] not in ('original', 'template_only')):
             continue

@@ -58,7 +58,7 @@ def _string(value: object, field_name: str, *, nonempty: bool = False) -> str:
 
 
 def validate_submission(value: object) -> Submission:
-    # проверка данных и сборка нового объекта, не меняя входной словарь
+    # проверяем поля и собираем новый объект без изменения исходного словаря
     data = _object(value, {
         "submission_id", "student_id", "assignment_id", "timestamp",
         "text", "code", "ai_declaration",

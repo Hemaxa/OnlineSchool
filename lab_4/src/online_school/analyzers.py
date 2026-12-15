@@ -1,4 +1,4 @@
-# простые анализаторы: принятый код рассматривается только как текст.
+# анализаторы работают с исходным текстом без исполнения кода
 
 from online_school.contracts import AnalysisContext
 from online_school.models import AnalysisReport, Evidence, RubricFeedback, Submission

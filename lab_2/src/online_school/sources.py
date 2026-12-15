@@ -1,5 +1,4 @@
-# описание источников получения строк
-# оба источника выдают строки JSONL, разбор выполняется общим валидатором
+# оба источника передают строки JSONL одному парсеру
 
 from collections.abc import Iterable, Iterator
 from pathlib import Path
@@ -14,7 +13,8 @@ class InMemorySource:
     def __iter__(self) -> Iterator[str]:
         return iter(self._lines)
 
-# работает с файлом и управляет его жизненным циклом
+
+# контекстный менеджер закрывает файл даже при досрочном выходе
 class JsonlSource:
     def __init__(self, path: Path | str) -> None:
         self._path = Path(path)

@@ -64,7 +64,7 @@ class ResourceTests(unittest.TestCase):
                     except RuntimeError as error:
                         self.assertEqual(str(error), "Ошибка потребителя")
                     self.assertTrue(source.closed)
-                    # проверяем настоящий файловый итератор, а не только наш флаг.
+                    # проверяем настоящий файловый итератор, а не только наш флаг
                     with self.assertRaises(ValueError):
                         next(iterator)
 

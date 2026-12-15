@@ -1,1 +1,1 @@
-# тесты запускаются стандартной командой python -m unittest discover -s tests.
+# тесты запускаются стандартной командой python -m unittest discover -s tests

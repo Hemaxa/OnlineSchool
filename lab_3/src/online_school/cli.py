@@ -70,7 +70,7 @@ def run_batch(
     try:
         asyncio.run(runner.run())
     except KeyboardInterrupt:
-        # при первом Ctrl+C asyncio уже дождался завершения группы
+        # к моменту обработки Ctrl+C группа задач уже завершилась
         code = 130
     else:
         code = 0

@@ -1,4 +1,4 @@
-# protocol описывает нужные методы, не требуя наследоваться от него.
+# контракты Protocol задают сигнатуры методов без общего базового класса
 
 from collections.abc import Iterator
 from dataclasses import dataclass

@@ -1,4 +1,4 @@
-# проверки jsonl-интерфейса, ошибок аргументов и версий шаблона
+# проверка вывода JSONL, ошибок аргументов и версий шаблона
 
 from contextlib import redirect_stdout, redirect_stderr
 from io import StringIO

@@ -1,4 +1,4 @@
-# здесь собираются зависимости. Реестр создаётся заново для приложения.
+# каждый вызов создаёт независимый реестр фабрик
 
 from online_school.analyzers import LengthAnalyzer, TemplateAnalyzer
 from online_school.contracts import AnalyzerFactory

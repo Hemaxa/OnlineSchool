@@ -89,7 +89,7 @@ def classification_metrics(rows: list[dict], threshold: float) -> dict:
 def select_threshold(rows: list[dict]) -> float:
     if not rows or any(row['split'] != 'tune' for row in rows):
         raise SchemaError('Порог выбирается только по tune.', 'split')
-    # при одинаковом f1 выбираем более строгий порог, сетка фиксируется заранее
+    # при равном F1 выбираем более строгий порог из заданной сетки
     candidates = [i / 100 for i in range(1, 101)]
     return max(candidates, key=lambda threshold: (classification_metrics(rows, threshold)['f1_decided'], threshold))
 

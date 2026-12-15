@@ -1,4 +1,4 @@
-# отвечает за прием одной сдачи и импорт, продолжающийся после ошибок строк
+# приём отдельных сдач и построчный импорт
 
 from online_school.contracts import AssignmentLookup, SubmissionRepository, SubmissionSource
 from online_school.errors import ConflictError, SchemaError, SchoolError
@@ -27,10 +27,10 @@ class IntakeService:
             # при другом содержимом запрещаем перезапись занятого идентификатора
             raise ConflictError("Сдача с этим submission_id уже содержит другие данные.", "submission_id")
         self._submissions.add(submission)
-        # возвращаем результат сохранения новой сдачи
         return Acceptance(submission, duplicate=False)
 
-# проверка всех строк
+
+# ошибка одной строки не прерывает обработку следующих записей
 def import_submissions(source: SubmissionSource, service: IntakeService) -> ImportReport:
     report = ImportReport()
     for line_number, raw_json in enumerate(source, start=1):
@@ -43,4 +43,4 @@ def import_submissions(source: SubmissionSource, service: IntakeService) -> Impo
             report.duplicate += 1
         else:
             report.accepted += 1
-    return report # возвращает итоговые результаты проверки
+    return report

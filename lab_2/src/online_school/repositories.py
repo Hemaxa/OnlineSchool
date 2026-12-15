@@ -1,15 +1,13 @@
-# хранилище задач в памяти, при завершении программы данные исчезают
-# объединяет несколько сдач Submission
-# копию объектов сдачи не создает
+# хранилища сдач и заданий в памяти
 
 from collections.abc import Iterable
 
 from online_school.errors import ConflictError
 from online_school.models import Assignment, Submission
 
+
 # хранилище всех сдач
 class InMemorySubmissionRepository:
-    # стандартные методы
     def __init__(self) -> None:
         self._items: dict[str, Submission] = {}
 
@@ -27,6 +25,7 @@ class InMemorySubmissionRepository:
 
     def __len__(self) -> int:
         return len(self._items)
+
 
 # хранилище всех заданий
 class InMemoryAssignmentRepository:

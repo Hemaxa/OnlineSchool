@@ -1,4 +1,4 @@
-# воспроизводимый замер базового решения, без декораторов и плагинов.
+# воспроизводимый замер базового решения, без декораторов и плагинов
 
 import argparse
 import json
@@ -22,7 +22,7 @@ def measure(size: int, repeats: int) -> dict[str, object]:
     )
     original = json.loads((root / "data/submissions.jsonl").read_text(encoding="utf-8").splitlines()[0])
     lines = [json.dumps({**original, "submission_id": f"measure-{i}"}) for i in range(size)]
-    # после уникальных сдач добавляем один дубликат и один конфликт.
+    # после уникальных сдач добавляем один дубликат и один конфликт
     lines.append(lines[0])
     lines.append(json.dumps({**original, "submission_id": "measure-0", "code": "print(999)"}))
     import_times = []
