@@ -1,4 +1,6 @@
-# OnlineSchool · Лабораторные работы по Python
+# Библиотеки и фреймворки Python
+
+<img width="1672" height="941" alt="заставка" src="https://github.com/user-attachments/assets/667842d1-b19b-46f7-9209-e85ab8b60290" />
 
 **Python Core** · Основной уровень · Python 3.11+ · SQLite · Релиз 1.0
 
