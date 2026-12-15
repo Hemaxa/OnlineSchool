@@ -16,84 +16,84 @@
       "name": "normal",
       "runs": [
         {
-          "wall_seconds": 0.019749082974158227,
-          "jobs_per_second": 1012.7052494624737,
+          "wall_seconds": 0.017838833038695157,
+          "jobs_per_second": 1121.1495705249856,
           "reports": 20,
           "jobs": 20,
           "statuses": {
             "succeeded": 20
           },
-          "duration_ms": 36.178,
+          "duration_ms": 32.353,
           "retries": 0
         },
         {
-          "wall_seconds": 0.022091791965067387,
-          "jobs_per_second": 905.3136129303123,
+          "wall_seconds": 0.01611175003927201,
+          "jobs_per_second": 1241.3300821605644,
           "reports": 20,
           "jobs": 20,
           "statuses": {
             "succeeded": 20
           },
-          "duration_ms": 41.681,
+          "duration_ms": 29.837,
           "retries": 0
         },
         {
-          "wall_seconds": 0.01883983303559944,
-          "jobs_per_second": 1061.5805332355296,
+          "wall_seconds": 0.016879958100616932,
+          "jobs_per_second": 1184.837064214575,
           "reports": 20,
           "jobs": 20,
           "statuses": {
             "succeeded": 20
           },
-          "duration_ms": 35.288,
+          "duration_ms": 30.865,
           "retries": 0
         }
       ],
-      "median_seconds": 0.019749082974158227,
-      "median_jobs_per_second": 1012.7052494624737
+      "median_seconds": 0.016879958100616932,
+      "median_jobs_per_second": 1184.837064214575
     },
     {
       "name": "mixed",
       "runs": [
         {
-          "wall_seconds": 0.04396654199808836,
-          "jobs_per_second": 454.891358089285,
+          "wall_seconds": 0.0427014579763636,
+          "jobs_per_second": 468.3680826792972,
           "reports": 8,
           "jobs": 20,
           "statuses": {
             "succeeded": 8,
             "failed": 12
           },
-          "duration_ms": 29.479,
+          "duration_ms": 28.449,
           "retries": 12
         },
         {
-          "wall_seconds": 0.04426904197316617,
-          "jobs_per_second": 451.7829866777571,
+          "wall_seconds": 0.042276207939721644,
+          "jobs_per_second": 473.0793269944278,
           "reports": 8,
           "jobs": 20,
           "statuses": {
             "succeeded": 8,
             "failed": 12
           },
-          "duration_ms": 30.316,
+          "duration_ms": 27.31,
           "retries": 12
         },
         {
-          "wall_seconds": 0.048040667024906725,
-          "jobs_per_second": 416.31395312706593,
+          "wall_seconds": 0.04250204190611839,
+          "jobs_per_second": 470.5656270392245,
           "reports": 8,
           "jobs": 20,
           "statuses": {
             "succeeded": 8,
             "failed": 12
           },
-          "duration_ms": 34.872,
+          "duration_ms": 26.965,
           "retries": 12
         }
       ],
-      "median_seconds": 0.04426904197316617,
-      "median_jobs_per_second": 451.7829866777571
+      "median_seconds": 0.04250204190611839,
+      "median_jobs_per_second": 470.5656270392245
     }
   ]
 }

@@ -1,21 +1,23 @@
-         172460 function calls (167225 primitive calls) in 0.034 seconds
+         187460 function calls (182225 primitive calls) in 0.037 seconds
 
    Ordered by: cumulative time
-   List reduced from 128 to 30 due to restriction <30>
+   List reduced from 130 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.000    0.000    0.036    0.036 benchmark.py:25(process)
-     1001    0.001    0.000    0.026    0.000 pipeline.py:12(iter_features)
-     1000    0.001    0.000    0.013    0.000 intake.py:18(accept)
+        1    0.000    0.000    0.039    0.039 benchmark.py:25(process)
+     1001    0.001    0.000    0.029    0.000 pipeline.py:12(iter_features)
+     1000    0.001    0.000    0.016    0.000 intake.py:18(accept)
+     1000    0.000    0.000    0.015    0.000 parsing.py:99(parse_submission)
      1000    0.001    0.000    0.012    0.000 features.py:97(build)
-     1000    0.000    0.000    0.011    0.000 parsing.py:77(parse_submission)
+     1000    0.002    0.000    0.011    0.000 parsing.py:60(validate_submission)
         2    0.001    0.000    0.009    0.005 comparison.py:49(top_candidates)
        33    0.000    0.000    0.008    0.000 features.py:67(ast_features)
      1954    0.004    0.000    0.008    0.000 comparison.py:10(compare_pair)
-     1000    0.002    0.000    0.007    0.000 parsing.py:45(validate_submission)
-     1000    0.000    0.000    0.004    0.000 parsing.py:14(parse_json)
+     2000    0.001    0.000    0.004    0.000 parsing.py:33(_object)
+     1000    0.000    0.000    0.004    0.000 parsing.py:15(parse_json)
      1000    0.001    0.000    0.003    0.000 __init__.py:299(loads)
-     2000    0.001    0.000    0.003    0.000 parsing.py:21(_object)
+     7000    0.002    0.000    0.003    0.000 parsing.py:51(_string)
+     2000    0.001    0.000    0.003    0.000 {built-in method builtins.all}
    944/33    0.000    0.000    0.003    0.000 ast.py:418(visit)
    944/33    0.001    0.000    0.003    0.000 features.py:57(generic_visit)
    944/33    0.001    0.000    0.003    0.000 ast.py:492(generic_visit)
@@ -23,16 +25,14 @@
      1000    0.001    0.000    0.002    0.000 decoder.py:340(decode)
       120    0.000    0.000    0.002    0.000 ast.py:113(dump)
  1806/120    0.001    0.000    0.002    0.000 ast.py:131(_format)
-     2000    0.001    0.000    0.002    0.000 {built-in method builtins.all}
+    11000    0.002    0.000    0.002    0.000 parsing.py:36(<genexpr>)
      1954    0.002    0.000    0.002    0.000 <string>:2(__init__)
-     7000    0.001    0.000    0.001    0.000 parsing.py:37(_string)
-    35280    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+    35280    0.002    0.000    0.002    0.000 {built-in method builtins.isinstance}
+     7000    0.001    0.000    0.001    0.000 parsing.py:24(_check_utf8)
       977    0.000    0.000    0.001    0.000 ast.py:384(walk)
-    11000    0.001    0.000    0.001    0.000 parsing.py:24(<genexpr>)
      1000    0.001    0.000    0.001    0.000 decoder.py:351(raw_decode)
 2218/1530    0.000    0.000    0.001    0.000 {method 'join' of 'str' objects}
      2190    0.001    0.000    0.001    0.000 tokenize.py:575(_generate_tokens_from_c_tokenizer)
      4334    0.001    0.000    0.001    0.000 comparison.py:30(<genexpr>)
-      944    0.000    0.000    0.001    0.000 {method 'extend' of 'collections.deque' objects}
 
 

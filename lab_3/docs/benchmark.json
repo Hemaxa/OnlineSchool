@@ -13,23 +13,23 @@
       "mode": "sequential",
       "runs": [
         {
-          "wall_seconds": 0.49131212499924004,
-          "throughput": 40.707320219363474,
+          "wall_seconds": 0.5005762920482084,
+          "throughput": 39.95394971297179,
           "errors": 0
         },
         {
-          "wall_seconds": 0.49386354198213667,
-          "throughput": 40.49701648299322,
+          "wall_seconds": 0.4842757909791544,
+          "throughput": 41.29878134019897,
           "errors": 0
         },
         {
-          "wall_seconds": 0.49097220797557384,
-          "throughput": 40.73550330367175,
+          "wall_seconds": 0.489941917010583,
+          "throughput": 40.82116533737609,
           "errors": 0
         }
       ],
-      "median_wall_seconds": 0.49131212499924004,
-      "median_throughput": 40.707320219363474,
+      "median_wall_seconds": 0.489941917010583,
+      "median_throughput": 40.82116533737609,
       "errors": 0
     },
     {
@@ -38,23 +38,23 @@
       "mode": "threads",
       "runs": [
         {
-          "wall_seconds": 0.17561745800776407,
-          "throughput": 113.883894157697,
+          "wall_seconds": 0.17536858306266367,
+          "throughput": 114.04551288900754,
           "errors": 0
         },
         {
-          "wall_seconds": 0.17432787496363744,
-          "throughput": 114.72634542336814,
+          "wall_seconds": 0.16708033392205834,
+          "throughput": 119.70289698684611,
           "errors": 0
         },
         {
-          "wall_seconds": 0.16618645802373067,
-          "throughput": 120.34674929496417,
+          "wall_seconds": 0.17104812490288168,
+          "throughput": 116.92615754399922,
           "errors": 0
         }
       ],
-      "median_wall_seconds": 0.17432787496363744,
-      "median_throughput": 114.72634542336814,
+      "median_wall_seconds": 0.17104812490288168,
+      "median_throughput": 116.92615754399922,
       "errors": 0
     },
     {
@@ -63,23 +63,23 @@
       "mode": "sequential",
       "runs": [
         {
-          "wall_seconds": 0.3388080829754472,
-          "throughput": 59.03046888479743,
+          "wall_seconds": 0.3346209160517901,
+          "throughput": 59.76912691525998,
           "errors": 0
         },
         {
-          "wall_seconds": 0.30942870903527364,
-          "throughput": 64.63524364741501,
+          "wall_seconds": 0.32747120899148285,
+          "throughput": 61.07407140186231,
           "errors": 0
         },
         {
-          "wall_seconds": 0.3100020419806242,
-          "throughput": 64.51570406510433,
+          "wall_seconds": 0.3233822910115123,
+          "throughput": 61.846305613834645,
           "errors": 0
         }
       ],
-      "median_wall_seconds": 0.3100020419806242,
-      "median_throughput": 64.51570406510433,
+      "median_wall_seconds": 0.32747120899148285,
+      "median_throughput": 61.07407140186231,
       "errors": 0
     },
     {
@@ -88,23 +88,23 @@
       "mode": "processes",
       "runs": [
         {
-          "wall_seconds": 0.19183529197471216,
-          "throughput": 104.25610321293962,
+          "wall_seconds": 0.1922850830014795,
+          "throughput": 104.0122285504909,
           "errors": 0
         },
         {
-          "wall_seconds": 0.19144191598752514,
-          "throughput": 104.47032927367512,
+          "wall_seconds": 0.18858283397275954,
+          "throughput": 106.0541915649065,
           "errors": 0
         },
         {
-          "wall_seconds": 0.1910500829690136,
-          "throughput": 104.68459206711675,
+          "wall_seconds": 0.18981570797041059,
+          "throughput": 105.36535787184536,
           "errors": 0
         }
       ],
-      "median_wall_seconds": 0.19144191598752514,
-      "median_throughput": 104.47032927367512,
+      "median_wall_seconds": 0.18981570797041059,
+      "median_throughput": 105.36535787184536,
       "errors": 0
     }
   ]

@@ -1,38 +1,38 @@
-         1894027 function calls (1749634 primitive calls) in 0.320 seconds
+         1909027 function calls (1764634 primitive calls) in 0.338 seconds
 
    Ordered by: cumulative time
-   List reduced from 127 to 30 due to restriction <30>
+   List reduced from 129 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.000    0.000    0.327    0.327 benchmark.py:25(process)
-     1001    0.001    0.000    0.317    0.000 pipeline.py:12(iter_features)
-     1000    0.003    0.000    0.299    0.000 features.py:97(build)
-     1000    0.013    0.000    0.219    0.000 features.py:67(ast_features)
-26174/1000    0.007    0.000    0.079    0.000 ast.py:418(visit)
-26174/1000    0.023    0.000    0.079    0.000 features.py:57(generic_visit)
-26174/1000    0.019    0.000    0.077    0.000 ast.py:492(generic_visit)
-     1000    0.023    0.000    0.073    0.000 features.py:30(token_features)
-     3305    0.001    0.000    0.057    0.000 ast.py:113(dump)
-49874/3305    0.038    0.000    0.055    0.000 ast.py:131(_format)
-    27174    0.007    0.000    0.038    0.000 ast.py:384(walk)
-61228/42160    0.007    0.000    0.033    0.000 {method 'join' of 'str' objects}
-    60724    0.015    0.000    0.031    0.000 tokenize.py:575(_generate_tokens_from_c_tokenizer)
-    26174    0.005    0.000    0.029    0.000 {method 'extend' of 'collections.deque' objects}
-11362/8140    0.002    0.000    0.029    0.000 ast.py:187(<genexpr>)
-    51348    0.013    0.000    0.024    0.000 ast.py:284(iter_child_nodes)
-    22323    0.009    0.000    0.020    0.000 features.py:26(source_span)
-   442936    0.019    0.000    0.019    0.000 {built-in method builtins.isinstance}
-   139012    0.012    0.000    0.016    0.000 ast.py:272(iter_fields)
-     1000    0.001    0.000    0.016    0.000 intake.py:18(accept)
-   311855    0.016    0.000    0.016    0.000 {built-in method builtins.getattr}
-    58724    0.009    0.000    0.016    0.000 __init__.py:450(_make)
-     1000    0.000    0.000    0.014    0.000 parsing.py:77(parse_submission)
+        1    0.000    0.000    0.346    0.346 benchmark.py:25(process)
+     1001    0.001    0.000    0.336    0.000 pipeline.py:12(iter_features)
+     1000    0.003    0.000    0.313    0.000 features.py:97(build)
+     1000    0.014    0.000    0.229    0.000 features.py:67(ast_features)
+26174/1000    0.007    0.000    0.083    0.000 ast.py:418(visit)
+26174/1000    0.024    0.000    0.083    0.000 features.py:57(generic_visit)
+26174/1000    0.020    0.000    0.081    0.000 ast.py:492(generic_visit)
+     1000    0.024    0.000    0.076    0.000 features.py:30(token_features)
+     3305    0.001    0.000    0.059    0.000 ast.py:113(dump)
+49874/3305    0.039    0.000    0.058    0.000 ast.py:131(_format)
+    27174    0.007    0.000    0.040    0.000 ast.py:384(walk)
+61228/42160    0.007    0.000    0.035    0.000 {method 'join' of 'str' objects}
+    60724    0.016    0.000    0.032    0.000 tokenize.py:575(_generate_tokens_from_c_tokenizer)
+    26174    0.005    0.000    0.030    0.000 {method 'extend' of 'collections.deque' objects}
+11362/8140    0.002    0.000    0.030    0.000 ast.py:187(<genexpr>)
+    51348    0.013    0.000    0.025    0.000 ast.py:284(iter_child_nodes)
+     1000    0.001    0.000    0.021    0.000 intake.py:18(accept)
+    22323    0.009    0.000    0.021    0.000 features.py:26(source_span)
+   442936    0.021    0.000    0.021    0.000 {built-in method builtins.isinstance}
+     1000    0.000    0.000    0.019    0.000 parsing.py:99(parse_submission)
+   311855    0.017    0.000    0.017    0.000 {built-in method builtins.getattr}
+   139012    0.013    0.000    0.017    0.000 ast.py:272(iter_fields)
+    58724    0.010    0.000    0.016    0.000 __init__.py:450(_make)
+     1000    0.003    0.000    0.014    0.000 parsing.py:60(validate_submission)
      1000    0.000    0.000    0.010    0.000 ast.py:30(parse)
      1000    0.010    0.000    0.010    0.000 {built-in method builtins.compile}
     31165    0.010    0.000    0.010    0.000 {built-in method builtins.repr}
-     1000    0.003    0.000    0.009    0.000 parsing.py:45(validate_submission)
         2    0.001    0.000    0.009    0.005 comparison.py:49(top_candidates)
      1954    0.004    0.000    0.008    0.000 comparison.py:10(compare_pair)
-    24323    0.005    0.000    0.005    0.000 {method 'splitlines' of 'str' objects}
+    24323    0.006    0.000    0.006    0.000 {method 'splitlines' of 'str' objects}
 
 

@@ -8,6 +8,6 @@
   "duplicate": 1,
   "errors": 1,
   "analysis_reports_per_repeat": 2000,
-  "import_median_ms": 4.695,
-  "analysis_median_ms": 3.869
+  "import_median_ms": 5.337,
+  "analysis_median_ms": 4.111
 }
