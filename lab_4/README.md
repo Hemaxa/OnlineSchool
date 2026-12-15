@@ -17,15 +17,12 @@
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --no-index --no-deps release/online_school_release-1.0.1-py3-none-any.whl
+python -m pip install --no-index --no-deps --force-reinstall release/online_school_release-1.0.0-py3-none-any.whl
 ```
 
 Для запуска и тестов достаточно стандартной библиотеки. Вместо `online-school-lab4`
 можно вызвать `python -m online_school`. В [release/](release/) лежат готовый wheel
-и его контрольная сумма. Текущая сборка **1.0.1** продолжает импорт после
-ошибок преобразования времени в UTC, некорректных символов Unicode и слишком
-больших чисел. В теге `release-1.0` сохранена исходная сборка **1.0.0**.
-Для разработки установите исходники через `python -m pip install -e .`.
+и его контрольная сумма. Для разработки установите исходники через `python -m pip install -e .`.
 
 ## Быстрый запуск
 
