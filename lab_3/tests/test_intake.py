@@ -30,6 +30,10 @@ class ParsingTests(unittest.TestCase):
     def test_schema_errors_have_fields(self) -> None:
         cases = [
             ("timestamp", "вчера"),
+            ("timestamp", "0001-01-01T00:00:00+03:00"),
+            ("timestamp", "9999-12-31T23:59:59-03:00"),
+            ("text", "\ud800"),
+            ("code", "\udfff"),
             ("timestamp", "2026-02-30T18:00:00+03:00"),
             ("timestamp", "2026-10-25T18:00:00"),
             ("student_id", "  "),
@@ -133,17 +137,29 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(len(repository), 0)
 
     def test_import_continues_after_broken_json(self) -> None:
-        service, repository = intake()
         first = submission_data()
         second = {**first, "submission_id": "sub-002"}
-        report = import_submissions([
-            json.dumps(first), "{broken", json.dumps(first), json.dumps(second),
-            json.dumps({**first, "code": "другое содержимое"}),
-        ], service)
-        self.assertEqual((report.accepted, report.duplicate), (2, 1))
-        self.assertEqual([error["line"] for error in report.errors], [2, 5])
-        self.assertEqual([error["code"] for error in report.errors], ["invalid_json", "conflict"])
-        self.assertEqual(len(repository), 2)
+        cases = {
+            "syntax": "{broken",
+            "number": "1" * 5000 + "x",
+            "timestamp": json.dumps({**first, "timestamp": "0001-01-01T00:00:00+03:00"}),
+            "unicode": json.dumps({**first, "text": "\ud800"}),
+            "field": json.dumps({**first, "\udfff": True}),
+        }
+        for name, line in cases.items():
+            with self.subTest(case=name):
+                service, repository = intake()
+                report = import_submissions([
+                    json.dumps(first), line, json.dumps(first), json.dumps(second),
+                    json.dumps({**first, "code": "другое содержимое"}),
+                ], service)
+                self.assertEqual((report.accepted, report.duplicate), (2, 1))
+                self.assertEqual([error["line"] for error in report.errors], [2, 5])
+                self.assertEqual(report.errors[1]["code"], "conflict")
+                expected = "invalid_json" if name in ("syntax", "number") else "schema_error"
+                self.assertEqual(report.errors[0]["code"], expected)
+                json.dumps(report.to_dict(), ensure_ascii=False).encode("utf-8")
+                self.assertEqual(len(repository), 2)
 
 
 if __name__ == "__main__":
